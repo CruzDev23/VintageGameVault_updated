@@ -1,0 +1,68 @@
+@font-face {
+  font-family: 'PixelFont';
+  src: url('./assets/PixelFont.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'LittlePixel';
+  src: url('./assets/Little_pixel.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --pixel-font: 'PixelFont', system-ui, sans-serif;
+  --little-pixel-font: 'LittlePixel', system-ui, sans-serif;
+  --color-primary: #0f766e;
+  --color-secondary: #f7f4ee;
+  --color-accent: #93c5fd;
+  --color-danger: #b91c1c;
+  --color-success: #0f766e;
+  --color-dark: #1f2937;
+  --color-light: #f8fafc;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --border-radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+body,
+#root {
+  width: 100%;
+  overflow-x: clip;
+}
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --app-space-inline: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --app-space-inline: 8px;
+  }
+}
+

@@ -1,0 +1,177 @@
+
+.game-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 300px;
+	height: 100%;
+	min-height: 420px;
+	margin: 0 auto;
+	overflow: hidden;
+	border: 4px solid #910a0a;
+	border-radius: var(--border-radius);
+	background-color: #ffffff;
+	cursor: pointer;
+	font-family: var(--little-pixel-font);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 28px rgba(250, 250, 250, 0.45);
+}
+
+.game-card__image {
+	width: 100%;
+	height: 220px;
+	object-fit: cover;
+	background-color: #e5e7eb;
+}
+
+.game-card__info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 13.6px;
+}
+
+.game-card__title {
+	display: -webkit-box;
+	min-height: 38.4px;
+	margin: 0;
+	overflow: hidden;
+	color: #111827;
+	font-size: 16px;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.game-card__meta {
+	min-height: 19.2px;
+	margin: 0;
+	color: #475569;
+	font-size: 14.72px;
+}
+
+.game-card__price {
+	margin: 0;
+	color: #0f766e;
+	font-size: 16.8px;
+	font-weight: 700;
+}
+
+.game-card__button {
+	margin-top: auto;
+	padding: var(--spacing-sm) var(--spacing-md);
+	border: none;
+	border-radius: var(--border-radius);
+	background-color: #2563eb;
+	color: #ffffff;
+	cursor: pointer;
+	font-weight: 600;
+	transition: background-color 0.2s ease;
+}
+
+.game-card__button:hover {
+	background-color: #1d4ed8;
+}
+
+@media (max-width: 1024px) {
+	.game-card {
+		max-width: 280px;
+		min-height: 390px;
+	}
+
+	.game-card__image {
+		height: 200px;
+	}
+
+	.game-card__info {
+		padding: 12px;
+		gap: 7px;
+	}
+
+	.game-card__title {
+		min-height: 36px;
+		font-size: 15px;
+	}
+
+	.game-card__meta {
+		font-size: 14px;
+	}
+
+	.game-card__price {
+		font-size: 16px;
+	}
+
+	.game-card__button {
+		min-height: 42px;
+	}
+}
+
+@media (max-width: 768px) {
+	.game-card {
+		max-width: 100%;
+		min-height: 370px;
+		border-width: 3px;
+		border-radius: 10px;
+	}
+
+	.game-card__image {
+		height: 180px;
+	}
+
+	.game-card__info {
+		padding: 11px;
+		gap: 6px;
+	}
+
+	.game-card__title {
+		min-height: 34px;
+		font-size: 14.4px;
+	}
+
+	.game-card__meta {
+		min-height: 17.6px;
+		font-size: 13.6px;
+	}
+
+	.game-card__price {
+		font-size: 15.2px;
+	}
+
+	.game-card__button {
+		width: 100%;
+		min-height: 44px;
+		padding: 8px 12px;
+		font-size: 14.4px;
+	}
+}
+
+@media (max-width: 480px) {
+	.game-card {
+		min-height: 340px;
+	}
+
+	.game-card__image {
+		height: 160px;
+	}
+
+	.game-card__info {
+		padding: 10px;
+	}
+
+	.game-card__title {
+		font-size: 14px;
+	}
+
+	.game-card__meta {
+		font-size: 13px;
+	}
+
+	.game-card__price {
+		font-size: 14.4px;
+	}
+}

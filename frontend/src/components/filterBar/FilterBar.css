@@ -1,0 +1,117 @@
+.filter-bar {
+	display: grid;
+	grid-template-columns: 2fr repeat(4, minmax(120px, 1fr)) auto auto;
+	align-items: center;
+	gap: 11.2px;
+	width: 100%;
+	max-width: 1240px;
+	padding: var(--spacing-md);
+	margin: 20px auto var(--spacing-md);
+	border: 1px solid #cbd5e1;
+	border-radius: var(--border-radius);
+	background-color: var(--color-light);
+}
+
+.filter-bar__input,
+.filter-bar__select {
+	width: 100%;
+	padding: var(--spacing-sm) var(--spacing-md);
+	border: 1px solid #cbd5e1;
+	border-radius: var(--border-radius);
+	background-color: #ffffff;
+	color: var(--color-dark);
+	font-size: 15.2px;
+}
+
+.filter-bar__input:focus,
+.filter-bar__select:focus {
+	border-color: var(--color-accent);
+	outline: 2px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+.filter-bar__button {
+	padding: var(--spacing-sm) var(--spacing-lg);
+	border: none;
+	border-radius: var(--border-radius);
+	background-color: var(--color-primary);
+	color: #ffffff;
+	cursor: pointer;
+	font-family: var(--little-pixel-font);
+	font-size: 16px;
+	font-weight: 600;
+	transition: background-color 0.2s ease;
+}
+
+.filter-bar__button:hover {
+	background-color: #115e59;
+}
+
+.filter-bar__button--clear {
+	background-color: #475569;
+}
+
+.filter-bar__button--clear:hover {
+	background-color: #334155;
+}
+
+@media (max-width: 1024px) {
+	.filter-bar {
+		width: calc(100% - 28px);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		padding: 14px;
+		margin: 16px auto 12px;
+	}
+
+	.filter-bar__input,
+	.filter-bar__select,
+	.filter-bar__button {
+		min-height: 42px;
+	}
+
+	.filter-bar__button {
+		padding: 10.4px 14px;
+	}
+}
+
+@media (max-width: 768px) {
+	.filter-bar {
+		width: calc(100% - 24px);
+		grid-template-columns: 1fr;
+		gap: 9px;
+		padding: 12px;
+		margin: 12px auto 10px;
+		border-radius: 10px;
+	}
+
+	.filter-bar__input,
+	.filter-bar__select,
+	.filter-bar__button {
+		min-height: 44px;
+	}
+
+	.filter-bar__button {
+		width: 100%;
+		justify-self: stretch;
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 480px) {
+	.filter-bar {
+		width: calc(100% - 16px);
+		padding: 10px;
+		margin: 8px auto;
+		gap: 8px;
+	}
+
+	.filter-bar__input,
+	.filter-bar__select {
+		font-size: 14.4px;
+	}
+
+	.filter-bar__button {
+		font-size: 14.4px;
+	}
+}

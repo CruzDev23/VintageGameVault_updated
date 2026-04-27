@@ -1,0 +1,183 @@
+const Product = require('../../models/product');
+
+const addProduct = async (req, res) => {
+    try {
+        const { title, platform, price, stock, year, genre } = req.body;
+
+        if (
+            title == null ||
+            platform == null ||
+            price == null ||
+            stock == null ||
+            year == null
+        ) {
+            return res.status(400).json({ message: 'Title, platform, price, stock, and year are required' });
+        }
+
+        const validPlatforms = ['NES', 'SNES', 'N64', 'Genesis', 'PS1', 'GameBoy', 'Mega Drive', 'Game Boy', 'Master System', 'Dreamcast', 'Game Gear', 'Saturn'];
+        if (!validPlatforms.includes(platform)) {
+            return res.status(400).json({ message: 'Invalid platform' });
+        }
+
+        if (price <= 0 || stock < 0) {
+            return res.status(400).json({ message: 'Price must be positive and stock cannot be negative' });
+        }
+
+        const newProduct = new Product({
+            title,
+            platform,
+            price,
+            stock,
+            year,
+            genre
+        });
+
+        await newProduct.save();
+
+        res.status(201).json({
+            message: 'Product added successfully',
+            product: newProduct
+        });
+
+    } catch (error) {
+        console.error('Add product error:', error);
+        res.status(500).json({ message: 'Error adding product' });
+    }
+};
+
+const viewingProducts = async (req, res) => {
+    try {
+        const { platform, minPrice, maxPrice, genre, sortBy = 'createdAt', sortOrder = 'desc' } = req.query;
+
+        const filter = {};
+        if (platform) filter.platform = platform;
+        if (genre) filter.genre = genre;
+        if (minPrice || maxPrice) {
+            filter.price = {};
+            if (minPrice) filter.price.$gte = Number(minPrice);
+            if (maxPrice) filter.price.$lte = Number(maxPrice);
+        }
+
+        const sort = {};
+        sort[sortBy] = sortOrder === 'desc' ? -1 : 1;
+
+        const products = await Product.find(filter).sort(sort);
+
+        res.json({
+            message: 'Products retrieved successfully',
+            count: products.length,
+            products
+        });
+
+    } catch (error) {
+        console.error('View products error:', error);
+        res.status(500).json({ message: 'Error retrieving products' });
+    }
+};
+
+const updateProduct = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { title, platform, price, stock, year, genre } = req.body;
+
+
+        const updateData = {};
+        if (title) updateData.title = title;
+        if (platform) {
+            const validPlatforms = ['NES', 'SNES', 'N64', 'Genesis', 'PS1', 'GameBoy', 'Mega Drive', 'Game Boy', 'Master System', 'Dreamcast', 'Game Gear', 'Saturn'];
+            if (!validPlatforms.includes(platform)) {
+                return res.status(400).json({ message: 'Invalid platform' });
+            }
+            updateData.platform = platform;
+        }
+        if (price !== undefined) {
+            if (price <= 0) {
+                return res.status(400).json({ message: 'Price must be positive' });
+            }
+            updateData.price = price;
+        }
+        if (stock !== undefined) {
+            if (stock < 0) {
+                return res.status(400).json({ message: 'Stock cannot be negative' });
+            }
+            updateData.stock = stock;
+        }
+        if (year) updateData.year = year;
+        if (genre !== undefined) updateData.genre = genre;
+
+
+        if (Object.keys(updateData).length === 0) {
+            return res.status(400).json({ message: 'At least one field must be provided for update' });
+        }
+
+    
+        const updatedProduct = await Product.findByIdAndUpdate(
+            id,
+            updateData,
+            { new: true, runValidators: true }
+        );
+
+        if (!updatedProduct) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        res.json({
+            message: 'Product updated successfully',
+            product: updatedProduct
+        });
+
+    } catch (error) {
+        console.error('Update product error:', error);
+        res.status(500).json({ message: 'Error updating product' });
+    }
+};
+
+const getProductById = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const product = await Product.findById(id);
+
+        if (!product) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        res.json({
+            message: 'Product retrieved successfully',
+            product
+        });
+
+    } catch (error) {
+        console.error('Get product by ID error:', error);
+        res.status(500).json({ message: 'Error retrieving product' });
+    }
+};
+
+const deleteProduct = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const deletedProduct = await Product.findByIdAndDelete(id);
+
+        if (!deletedProduct) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        res.json({
+            message: 'Product deleted successfully',
+            product: deletedProduct
+        });
+
+    } catch (error) {
+        console.error('Delete product error:', error);
+        res.status(500).json({ message: 'Error deleting product' });
+    }
+};
+
+module.exports = {
+    addProduct,
+    viewingProducts,
+    updateProduct,
+    getProductById,
+    deleteProduct
+};

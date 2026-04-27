@@ -1,0 +1,70 @@
+
+# VintageGameVault Frontend
+
+VintageGameVault es una plataforma web que permite a los usuarios explorar, comprar, vender y suscribirse a videojuegos retro de distintas consolas y épocas. La aplicación está diseñada para ofrecer una experiencia intuitiva y moderna, facilitando la adquisición de títulos clásicos.
+
+**Funciones principales:**
+- Explora un catálogo de videojuegos retro filtrando por consola, género y nombre.
+- Añade juegos al carrito y realiza compras de manera sencilla y segura.
+- Regístrate o inicia sesión para acceder a tu perfil, gestionar tus pedidos("My Vault").
+- Suscríbete para recibir informacion de nuevos juegos.
+- Interfaz adaptable a dispositivos móviles y escritorio.
+
+La app conecta con un backend Node.js/Express y una base de datos MongoDB para gestionar usuarios, productos, pedidos y suscripciones.
+
+## Instalación
+
+1. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+2. Inicia el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+
+## Estructura principal
+- `src/` — Código fuente de la aplicación
+  - `components/` — Componentes reutilizables (NavBar, Footer, GameCard, etc.)
+  - `pages/` — Vistas principales (Home, Shop, ProductDetail, Login, Register, etc.)
+  - `context/` — Contextos globales (auth, cart)
+  - `hooks/` — Custom hooks
+  - `services/` — Lógica de acceso a APIs
+  - `assets/` — Imágenes y recursos estáticos
+- `public/` — Archivos públicos
+
+## Variables CSS globales
+El proyecto utiliza variables CSS en `App.css` para colores, espaciados y tipografías, facilitando la personalización y el mantenimiento de estilos.
+
+## Características principales
+- Autenticación de usuarios (registro, login, logout)
+- Carrito de compras persistente y gestión de productos
+- Filtros y búsqueda de juegos retro
+- Página de detalles de producto con compra y suscripción
+- Gestión de perfil y pedidos en "Mi Vault"
+- Responsive design para móviles y escritorio
+- Integración con backend Node.js/Express y MongoDB
+
+## Limitaciones actuales
+- No se han añadido imágenes a los juegos por cuestiones de tiempo, ya que implicaba buscar y asociar manualmente la imagen correspondiente a cada título del catálogo.
+
+## Dependencias principales
+- React 19+
+- Vite
+- React Router DOM
+- Context API
+- Axios
+- React Hook Form
+- React Hot Toast
+- Lucide React
+
+
+## Buenas prácticas
+- Usa componentes reutilizables y hooks personalizados para lógica compartida.
+- Sigue las reglas de ESLint para mantener un código limpio y consistente.
+- Documenta cualquier cambio relevante en este README.
+
+
+
+
+

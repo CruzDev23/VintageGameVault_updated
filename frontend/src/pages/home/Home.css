@@ -1,0 +1,297 @@
+.home-page {
+	max-width: 1360px;
+	margin: 0 auto;
+	padding: var(--spacing-xl) var(--spacing-md) 48px;
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xl);
+}
+
+.home-hero {
+	width: min(100%, 1100px);
+	height: 500px;
+	margin: 0 auto;
+	padding: 44px var(--spacing-lg);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	background-color: rgba(255, 255, 255, 0.92);
+	border: 1px solid #532929;
+	border-radius: 14px;
+	text-align: center;
+}
+
+.home-title {
+	margin: 0 0 var(--spacing-sm);
+	font-family: var(--pixel-font);
+	font-size: clamp(28.8px, 4vw, 41.6px);
+	color: #1f2a37;
+}
+
+.home-subtitle {
+	margin: 0 0 var(--spacing-xs);
+	color: #374151;
+	font-family: var(--little-pixel-font);
+	font-size: 25px;
+}
+
+.home-description {
+	margin: 0;
+	color: #4b5563;
+	font-family: var(--little-pixel-font);
+	font-size: 25px;
+}
+
+.home-section {
+	background-color: rgba(255, 255, 255, 0.92);
+	padding: var(--spacing-md) 0;
+	border-radius: 30px;
+	border: 4px solid #532929;
+}
+
+.home-section-title {
+	font-family: var(--little-pixel-font);
+	margin: 0 0 var(--spacing-lg);
+	color: black;
+	text-align: center;
+}
+
+.home-highlight-grid {
+	width: 100%;
+	height: 460px;
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 16px;
+	margin-bottom: 20px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-bottom: 8px;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: #6f2c2c #cfc7c7;
+	border-radius: 12px;
+}
+
+
+.home-highlight-grid .game-card {
+	flex: 0 0 280px;
+	width: 280px;
+	margin: 0;
+}
+
+.home-message {
+	margin: 0 0 16px;
+	color: #374151;
+}
+
+.home-message--loading {
+	color: #ffffff;
+	font-family: var(--little-pixel-font);
+}
+
+.home-error {
+	margin: 0 0 16px;
+	color: #b91c1c;
+}
+
+
+.home-button {
+	display: block;
+	border: none;
+	border-radius: 10px;
+	background-color: #0f766e;
+	color: #ffffff;
+	font-family: var(--little-pixel-font);
+	font-weight: 600;
+	font-size: 16.8px;
+	padding: 14.4px 20.8px;
+	margin: 0 auto;
+	cursor: pointer;
+	transition: transform 0.18s ease;
+}
+
+.home-button:hover {
+	transform: scale(1.05);
+}
+
+.cta {
+	border-top: 1px solid #e5e7eb;
+	padding-top: 24px;
+}
+
+@media (max-width: 1024px) {
+	.home-page {
+		padding: 24px 14px 36px;
+		gap: 24px;
+	}
+
+	.home-hero {
+		height: 430px;
+		padding: 32px 22px;
+	}
+
+	.home-subtitle,
+	.home-description {
+		font-size: 21px;
+	}
+
+	.home-section {
+		border-width: 3px;
+		border-radius: 22px;
+		padding: 14px 0;
+	}
+
+	.home-highlight-grid {
+		height: 430px;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+
+	.home-highlight-grid .game-card {
+		flex: 0 0 260px;
+		width: 260px;
+	}
+
+	.home-button {
+		font-size: 16px;
+		padding: 12px 18px;
+	}
+}
+
+@media (max-width: 768px) {
+	.home-page {
+		padding: 18px 12px 28px;
+		gap: 18px;
+	}
+
+	.home-hero {
+		height: auto;
+		min-height: 300px;
+		padding: 24px 14px;
+		justify-content: center;
+		gap: 12px;
+	}
+
+	.home-title {
+		margin-bottom: 8px;
+		font-size: clamp(24px, 6vw, 34px);
+	}
+
+	.home-subtitle,
+	.home-description {
+		font-size: 18px;
+	}
+
+	.home-section-title {
+		margin: 0 0 14px;
+	}
+
+	.home-highlight-grid {
+		height: 400px;
+		gap: 10px;
+		padding-bottom: 6px;
+		margin-bottom: 14px;
+	}
+
+	.home-highlight-grid .game-card {
+		flex: 0 0 235px;
+		width: 235px;
+	}
+
+	.home-button {
+		width: 100%;
+		font-size: 15px;
+	}
+
+	.cta {
+		padding-top: 18px;
+	}
+
+	.home-message {
+		margin: 0 0 12px;
+	}
+
+	.home-section {
+		border-radius: 16px;
+	}
+
+	.home-section-title {
+		font-size: 20px;
+	}
+
+	.home-button {
+		min-height: 44px;
+	}
+
+	.home-subtitle,
+	.home-description,
+	.home-message {
+		line-height: 1.35;
+	}
+
+	.home-hero,
+	.home-section {
+		overflow: hidden;
+	}
+
+	.home-highlight-grid {
+		scroll-snap-type: x mandatory;
+	}
+
+	.home-highlight-grid .game-card {
+		scroll-snap-align: start;
+	}
+}
+
+@media (max-width: 480px) {
+	.home-page {
+		padding: 14px 10px 22px;
+		gap: 14px;
+	}
+
+	.home-hero {
+		min-height: 280px;
+		padding: 18px 10px;
+		border-radius: 10px;
+	}
+
+	.home-title {
+		font-size: clamp(20px, 7vw, 28px);
+	}
+
+	.home-subtitle,
+	.home-description {
+		font-size: 15px;
+	}
+
+	.home-section {
+		border-width: 2px;
+		border-radius: 12px;
+		padding: 10px 0;
+	}
+
+	.home-section-title {
+		font-size: 17px;
+		margin-bottom: 10px;
+	}
+
+	.home-highlight-grid {
+		height: 360px;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	.home-highlight-grid .game-card {
+		flex: 0 0 210px;
+		width: 210px;
+	}
+
+	.home-button {
+		font-size: 14px;
+		padding: 10px 14px;
+	}
+
+	.cta {
+		padding-top: 14px;
+	}
+}

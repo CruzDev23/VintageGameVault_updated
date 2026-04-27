@@ -1,0 +1,101 @@
+ID,Title,Console,Year,Price,Stock,Genre,Image,Description
+1,Super Mario Bros,NES,1985,45,3,Platformer,https://picsum.photos/seed/1/400/600,Original cartridge.
+2,The Legend of Zelda,NES,1986,82,1,Adventure,https://picsum.photos/seed/2/400/600,Collector's gem.
+3,Metroid,NES,1987,34,5,Action,https://picsum.photos/seed/3/400/600,Good condition.
+4,Castlevania,NES,1988,55,2,Action,https://picsum.photos/seed/4/400/600,Intact label.
+5,Mega Man 2,NES,1989,29,8,Platformer,https://picsum.photos/seed/5/400/600,Timeless classic.
+6,Contra,NES,1988,41,4,Shoot 'em up,https://picsum.photos/seed/6/400/600,Pure action.
+7,Punch-Out!!,NES,1987,22,6,Sports,https://picsum.photos/seed/7/400/600,Worn box.
+8,Final Fantasy,NES,1987,95,1,RPG,https://picsum.photos/seed/8/400/600,Rare edition.
+9,Kirby's Adventure,NES,1993,38,3,Platformer,https://picsum.photos/seed/9/400/600,Very well kept.
+10,Donkey Kong,NES,1986,19,10,Arcade,https://picsum.photos/seed/10/400/600,A basic essential.
+11,Sonic the Hedgehog,Mega Drive,1991,25,7,Platformer,https://picsum.photos/seed/11/400/600,Fast and fun.
+12,Streets of Rage,Mega Drive,1991,48,2,Beat 'em up,https://picsum.photos/seed/12/400/600,A SEGA classic.
+13,Golden Axe,Mega Drive,1989,33,4,Action,https://picsum.photos/seed/13/400/600,Epic fantasy.
+14,Altered Beast,Mega Drive,1988,21,5,Action,https://picsum.photos/seed/14/400/600,Rise from your grave!
+15,Phantasy Star IV,Mega Drive,1993,89,1,RPG,https://picsum.photos/seed/15/400/600,Manual included.
+16,Shinobi III,Mega Drive,1993,54,3,Action,https://picsum.photos/seed/16/400/600,Professional ninja.
+17,Earthworm Jim,Mega Drive,1994,27,6,Platformer,https://picsum.photos/seed/17/400/600,Bizarre humor.
+18,Gunstar Heroes,Mega Drive,1993,76,2,Shoot 'em up,https://picsum.photos/seed/18/400/600,Cult classic.
+19,Ecco the Dolphin,Mega Drive,1992,18,9,Adventure,https://picsum.photos/seed/19/400/600,Visually incredible.
+20,Comix Zone,Mega Drive,1995,65,1,Beat 'em up,https://picsum.photos/seed/20/400/600,Comic book style.
+21,Super Mario World,SNES,1990,50,4,Platformer,https://picsum.photos/seed/21/400/600,The best of Mario.
+22,Zelda: A Link to the Past,SNES,1991,90,2,Adventure,https://picsum.photos/seed/22/400/600,A must-have.
+23,Super Metroid,SNES,1994,85,1,Action,https://picsum.photos/seed/23/400/600,Masterpiece.
+24,Donkey Kong Country,SNES,1994,40,6,Platformer,https://picsum.photos/seed/24/400/600,3D graphics.
+25,Street Fighter II,SNES,1991,35,5,Fighting,https://picsum.photos/seed/25/400/600,Hadouken!
+26,Chrono Trigger,SNES,1995,99,1,RPG,https://picsum.photos/seed/26/400/600,Time travel.
+27,Mega Man X,SNES,1993,45,3,Action,https://picsum.photos/seed/27/400/600,Total evolution.
+28,F-Zero,SNES,1990,20,8,Racing,https://picsum.photos/seed/28/400/600,Pure speed.
+29,Star Fox,SNES,1993,30,4,Shoot 'em up,https://picsum.photos/seed/29/400/600,Super FX Chip.
+30,Yoshi's Island,SNES,1995,55,2,Platformer,https://picsum.photos/seed/30/400/600,Art turned into a game.
+31,Tetris,Game Boy,1989,15,15,Puzzle,https://picsum.photos/seed/31/400/600,Addictive.
+32,Pokemon Red,Game Boy,1996,80,3,RPG,https://picsum.photos/seed/32/400/600,Gotta catch 'em all.
+33,Pokemon Blue,Game Boy,1996,80,2,RPG,https://picsum.photos/seed/33/400/600,The other version.
+34,Link's Awakening,Game Boy,1993,45,4,Adventure,https://picsum.photos/seed/34/400/600,Portable Zelda.
+35,Super Mario Land,Game Boy,1989,25,7,Platformer,https://picsum.photos/seed/35/400/600,Miniature Mario.
+36,Kirby's Dream Land,Game Boy,1992,30,5,Platformer,https://picsum.photos/seed/36/400/600,Very cute.
+37,Wario Land,Game Boy,1994,35,3,Platformer,https://picsum.photos/seed/37/400/600,The anti-hero.
+38,Metroid II,Game Boy,1991,60,2,Action,https://picsum.photos/seed/38/400/600,Metroid hunting.
+39,Dr. Mario,Game Boy,1990,20,10,Puzzle,https://picsum.photos/seed/39/400/600,Mario as a doctor.
+40,Donkey Kong Land,Game Boy,1995,25,6,Platformer,https://picsum.photos/seed/40/400/600,DK in your pocket.
+41,Metal Gear Solid,PS1,1998,70,3,Stealth,https://picsum.photos/seed/41/400/600,Kojima's masterpiece.
+42,Final Fantasy VII,PS1,1997,95,5,RPG,https://picsum.photos/seed/42/400/600,3 discs.
+43,Resident Evil 2,PS1,1998,65,2,Horror,https://picsum.photos/seed/43/400/600,Survive in Raccoon City.
+44,Crash Bandicoot,PS1,1996,35,8,Platformer,https://picsum.photos/seed/44/400/600,Sony's mascot.
+45,Spyro the Dragon,PS1,1998,30,7,Adventure,https://picsum.photos/seed/45/400/600,Fly and burn.
+46,Tekken 3,PS1,1997,40,6,Fighting,https://picsum.photos/seed/46/400/600,The best of fighting.
+47,Silent Hill,PS1,1999,85,1,Horror,https://picsum.photos/seed/47/400/600,Fog and fear.
+48,Gran Turismo 2,PS1,1999,25,12,Simulation,https://picsum.photos/seed/48/400/600,Hundreds of cars.
+49,Castlevania: SOTN,PS1,1997,99,1,Metroidvania,https://picsum.photos/seed/49/400/600,Alucard awakens.
+50,Tony Hawk's Pro Skater,PS1,1999,20,9,Sports,https://picsum.photos/seed/50/400/600,Skateboarding.
+51,Super Mario 64,N64,1996,55,4,Platformer,https://picsum.photos/seed/51/400/600,3D revolution.
+52,Zelda: Ocarina of Time,N64,1998,90,2,Adventure,https://picsum.photos/seed/52/400/600,Best of all time.
+53,GoldenEye 007,N64,1997,45,5,Shooter,https://picsum.photos/seed/53/400/600,Epic multiplayer.
+54,Mario Kart 64,N64,1996,60,6,Racing,https://picsum.photos/seed/54/400/600,Rivalry with friends.
+55,Banjo-Kazooie,N64,1998,50,3,Adventure,https://picsum.photos/seed/55/400/600,Bear and bird.
+56,Star Fox 64,N64,1997,40,4,Shoot 'em up,https://picsum.photos/seed/56/400/600,Do a barrel roll!
+57,Super Smash Bros,N64,1999,75,2,Fighting,https://picsum.photos/seed/57/400/600,Nintendo crossover.
+58,Perfect Dark,N64,2000,55,3,Shooter,https://picsum.photos/seed/58/400/600,Futuristic espionage.
+59,Conker's Bad Fur Day,N64,2001,99,1,Adventure,https://picsum.photos/seed/59/400/600,Adults only.
+60,Paper Mario,N64,2000,80,2,RPG,https://picsum.photos/seed/60/400/600,Paper Mario.
+61,Alex Kidd,Master System,1986,30,5,Platformer,https://picsum.photos/seed/61/400/600,Rock-paper-scissors.
+62,Wonder Boy III,Master System,1989,45,3,Adventure,https://picsum.photos/seed/62/400/600,Transformations.
+63,Phantasy Star,Master System,1987,75,1,RPG,https://picsum.photos/seed/63/400/600,Pioneer RPG.
+64,Sonic Chaos,Master System,1993,25,6,Platformer,https://picsum.photos/seed/64/400/600,8-bit Sonic.
+65,Ninja Gaiden,Master System,1991,40,4,Action,https://picsum.photos/seed/65/400/600,High difficulty.
+66,Fantasy Zone,Master System,1986,20,8,Shoot 'em up,https://picsum.photos/seed/66/400/600,Pastel colors.
+67,Shinobi,Master System,1987,35,5,Action,https://picsum.photos/seed/67/400/600,Rescue hostages.
+68,Master of Darkness,Master System,1992,50,2,Action,https://picsum.photos/seed/68/400/600,Castlevania clone.
+69,Psycho Fox,Master System,1989,30,3,Platformer,https://picsum.photos/seed/69/400/600,Use your animal friends.
+70,Zillion,Master System,1987,25,4,Adventure,https://picsum.photos/seed/70/400/600,Based on the anime.
+71,Sonic Adventure,Dreamcast,1998,45,5,Platformer,https://picsum.photos/seed/71/400/600,Sonic in real 3D.
+72,SoulCalibur,Dreamcast,1999,55,4,Fighting,https://picsum.photos/seed/72/400/600,Swords and souls.
+73,Shenmue,Dreamcast,1999,85,2,Adventure,https://picsum.photos/seed/73/400/600,Life simulator.
+74,Jet Set Radio,Dreamcast,2000,40,3,Skating,https://picsum.photos/seed/74/400/600,Graffiti and music.
+75,Crazy Taxi,Dreamcast,2000,30,7,Arcade,https://picsum.photos/seed/75/400/600,Crazy driving.
+76,Resident Evil CV,Dreamcast,2000,60,3,Horror,https://picsum.photos/seed/76/400/600,Claire Redfield.
+77,Phantasy Star Online,Dreamcast,2000,35,5,RPG,https://picsum.photos/seed/77/400/600,Pioneer online RPG.
+78,Skies of Arcadia,Dreamcast,2000,95,1,RPG,https://picsum.photos/seed/78/400/600,Sky pirates.
+79,Marvel vs Capcom 2,Dreamcast,2000,99,1,Fighting,https://picsum.photos/seed/79/400/600,Dream Match.
+80,Samba de Amigo,Dreamcast,1999,40,2,Rhythm,https://picsum.photos/seed/80/400/600,Use the maracas.
+81,Columns,Game Gear,1990,15,10,Puzzle,https://picsum.photos/seed/81/400/600,Colored jewels.
+82,GG Shinobi,Game Gear,1991,35,4,Action,https://picsum.photos/seed/82/400/600,Colored ninjas.
+83,Sonic Triple Trouble,Game Gear,1994,30,5,Platformer,https://picsum.photos/seed/83/400/600,Portable exclusive.
+84,Defenders of Oasis,Game Gear,1992,50,2,RPG,https://picsum.photos/seed/84/400/600,Aladdin style.
+85,Road Rash,Game Gear,1993,20,6,Racing,https://picsum.photos/seed/85/400/600,Bikes and fights.
+86,Crystal Warriors,Game Gear,1991,40,3,Strategy,https://picsum.photos/seed/86/400/600,Tactical combat.
+87,Wonder Boy: Trap,Game Gear,1992,45,2,Adventure,https://picsum.photos/seed/87/400/600,Perfect conversion.
+88,Power Rangers,Game Gear,1994,18,8,Fighting,https://picsum.photos/seed/88/400/600,Go go Rangers!
+89,Land of Illusion,Game Gear,1992,35,4,Platformer,https://picsum.photos/seed/89/400/600,Mickey Mouse.
+90,Fatal Fury Special,Game Gear,1994,30,5,Fighting,https://picsum.photos/seed/90/400/600,Miniature Neo Geo.
+91,Panzer Dragoon,Saturn,1995,65,2,Shooter,https://picsum.photos/seed/91/400/600,Riding a dragon.
+92,Nights into Dreams,Saturn,1996,40,4,Arcade,https://picsum.photos/seed/92/400/600,Fly in dreams.
+93,Saturn Bomberman,Saturn,1996,85,1,Action,https://picsum.photos/seed/93/400/600,10 players.
+94,Virtua Fighter 2,Saturn,1995,30,6,Fighting,https://picsum.photos/seed/94/400/600,Advanced 3D.
+95,Radiant Silvergun,Saturn,1998,99,1,Shoot 'em up,https://picsum.photos/seed/95/400/600,Treasure gem.
+96,Guardian Heroes,Saturn,1996,80,2,Beat 'em up,https://picsum.photos/seed/96/400/600,RPG and brawling.
+97,Daytona USA,Saturn,1995,25,10,Racing,https://picsum.photos/seed/97/400/600,Daytoooonaaaa!
+98,Burning Rangers,Saturn,1998,90,1,Action,https://picsum.photos/seed/98/400/600,Future firefighters.
+99,Shining Force III,Saturn,1997,85,2,Strategy,https://picsum.photos/seed/99/400/600,Epic tactics.
+100,Dragon Force,Saturn,1996,95,1,Strategy,https://picsum.photos/seed/100/400/600,Massive battles.

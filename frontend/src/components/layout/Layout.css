@@ -1,0 +1,29 @@
+.layout {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+}
+
+.layout__main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	background-image: url('../../assets/background_pixel.png');
+	background-position: center top;
+	background-repeat: repeat;
+	background-size: auto;
+	background-attachment: fixed;
+}
+
+@media (max-width: 1024px) {
+	.layout__main {
+		background-size: cover;
+		background-attachment: scroll;
+	}
+}
+
+@media (max-width: 768px) {
+	.layout__main {
+		background-position: center;
+	}
+}
