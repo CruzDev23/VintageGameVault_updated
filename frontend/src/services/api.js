@@ -26,16 +26,3 @@ api.interceptors.response.use(
 );
 
 export default api;
-
-// Subida de imágenes a Cloudinary
-export const uploadImageToCloudinary = async (file) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", "TU_UPLOAD_PRESET"); // Cambia por tu upload_preset
-    const res = await fetch("https://api.cloudinary.com/v1_1/TU_CLOUD_NAME/image/upload", {
-        method: "POST",
-        body: formData,
-    });
-    const data = await res.json();
-    return data.secure_url;
-};

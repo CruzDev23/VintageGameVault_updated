@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../../services/api";
-import { uploadImageToCloudinary } from "../../services/cloudinary";
+import uploadImageToCloudinary from "../../services/cloudinary";
 import "./MyVault.css";
 
 const MyVault = () => {

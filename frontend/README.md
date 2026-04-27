@@ -36,6 +36,13 @@ La app conecta con un backend Node.js/Express y una base de datos MongoDB para g
 ## Variables CSS globales
 El proyecto utiliza variables CSS en `App.css` para colores, espaciados y tipografías, facilitando la personalización y el mantenimiento de estilos.
 
+
+## Deploy y servicios externos
+
+El despliegue del frontend se realiza en Netlify, permitiendo acceso público mediante un enlace generado automáticamente tras cada push a GitHub.
+
+La gestión y almacenamiento de imágenes se realiza a través de Cloudinary. Cuando los usuarios suben imágenes (por ejemplo, para su perfil), estas se almacenan y sirven desde Cloudinary mediante integración directa en el frontend.
+
 ## Características principales
 - Autenticación de usuarios (registro, login, logout)
 - Carrito de compras persistente y gestión de productos
@@ -62,7 +69,6 @@ El proyecto utiliza variables CSS en `App.css` para colores, espaciados y tipogr
 ## Buenas prácticas
 - Usa componentes reutilizables y hooks personalizados para lógica compartida.
 - Sigue las reglas de ESLint para mantener un código limpio y consistente.
-- Documenta cualquier cambio relevante en este README.
 
 
 

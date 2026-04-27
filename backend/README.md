@@ -35,6 +35,11 @@ JWT_SECRET=tu_clave_secreta
 | `npm test` | Ejecuta todos los tests |
 | `npm run seed` | Carga datos iniciales en la base de datos |
 
+
+## Deploy
+
+El despliegue del backend se realiza en Render. Cada vez que se suben cambios a la rama principal del repositorio en GitHub, Render reconstruye y publica automáticamente la API, generando un enlace público para consumir los endpoints desde el frontend o herramientas externas.
+
 ## Seed
 
 Carga el catálogo de videojuegos retro desde `src/data/Game_Data_Excel_Real.csv` en la base de datos.
