@@ -8,6 +8,26 @@
 
 .shop-page .game-grid {
 	flex: 1;
+	padding-left: 24px;
+	padding-right: 24px;
+}
+@media (max-width: 1024px) {
+	.shop-page .game-grid {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+@media (max-width: 768px) {
+	.shop-page .game-grid {
+		padding-left: 8px;
+		padding-right: 8px;
+	}
+}
+@media (max-width: 480px) {
+	.shop-page .game-grid {
+		padding-left: 4px;
+		padding-right: 4px;
+	}
 }
 
 .shop-pagination {
