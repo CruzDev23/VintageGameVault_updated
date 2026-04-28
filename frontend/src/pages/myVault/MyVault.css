@@ -136,6 +136,10 @@
 		min-height: 200px;
 	}
 
+  .my-vault__card > *:not(:last-child) {
+    margin-bottom: 22px;
+  }
+
 	.my-vault__orders {
 		gap: 11px;
 	}
@@ -170,6 +174,10 @@
 		border-radius: 10px;
 		min-height: 180px;
 	}
+
+  .my-vault__card > *:not(:last-child) {
+    margin-bottom: 18px;
+  }
 
 	.my-vault__avatar {
 		width: 76px;
@@ -233,6 +241,10 @@
 		min-height: 160px;
 	}
 
+  .my-vault__card > *:not(:last-child) {
+    margin-bottom: 14px;
+  }
+
 	.my-vault__avatar {
 		width: 68px;
 		height: 68px;
@@ -274,4 +286,8 @@
 	.my-vault__order-item {
 		padding: 8px;
 	}
+
+  .my-vault__card > *:not(:last-child) {
+    margin-bottom: 10px;
+  }
 }

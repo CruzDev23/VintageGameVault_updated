@@ -83,6 +83,11 @@
 	background-color: #ffffff;
 }
 
+.footer__input::placeholder {
+	font-size: 14px;
+}
+
+
 .footer__input:focus {
 	outline: 2px solid var(--color-accent);
 	outline-offset: 1px;
