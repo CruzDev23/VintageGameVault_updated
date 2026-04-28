@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import logo from '../../assets/VintageGameVault_logo.png'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../../context/authContext'
 import CartDrawer from '../cartDrawer/CartDrawer'
@@ -35,8 +36,7 @@ const NavBar = () => {
   return (
     <nav className="navbar">
             <div className="navbar__brand">
-                <img className="navbar__logo" src="./src/assets/VintageGameVault_logo.png" alt="Vintage Game Vault Logo"
-                onClick={() => navigate('/')} />
+                <img className="navbar__logo" src={logo} alt="Vintage Game Vault Logo" onClick={() => navigate('/')} />
             </div>
             <h1 className="navbar__title">Vintage Game Vault</h1>
             <ul className="navbar__links">

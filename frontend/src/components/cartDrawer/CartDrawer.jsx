@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useCartContext } from '../../context/cartContext'
+import cartLogo from '../../assets/cart.svg'
 import './CartDrawer.css'
 
 const CartDrawer = ({ isOpen, onClose }) => {
@@ -16,7 +17,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
   return (
     <aside className="cart-drawer" aria-label="Shopping cart drawer">
       <div className="cart-drawer__header">
-        <img className="cart-drawer__logo" src="./src/assets/cart.svg" alt="Shopping cart" />
+        <img className="cart-drawer__logo" src={cartLogo} alt="Shopping cart" />
         <button className="cart-drawer__close-button" type="button" onClick={onClose}>Close</button>
       </div>
 
