@@ -17,7 +17,7 @@ cd backend
 npm install
 ```
 
-## Variables de entorno
+El backend está desplegado en **Render**. Cada vez que se suben cambios a la rama principal del repositorio en GitHub, Render reconstruye y publica automáticamente la API, generando un enlace público para consumir los endpoints desde el frontend o herramientas externas.
 
 Crea un archivo `.env` en la carpeta `backend` con las siguientes variables:
 

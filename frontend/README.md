@@ -37,9 +37,14 @@ La app conecta con un backend Node.js/Express y una base de datos MongoDB para g
 El proyecto utiliza variables CSS en `App.css` para colores, espaciados y tipografías, facilitando la personalización y el mantenimiento de estilos.
 
 
-## Deploy y servicios externos
 
-El despliegue del frontend se realiza en Netlify, permitiendo acceso público mediante un enlace generado automáticamente tras cada push a GitHub.
+## Despliegue
+
+El frontend está desplegado en **Netlify**. Cada vez que se suben cambios a la rama principal del repositorio en GitHub, Netlify reconstruye y publica automáticamente la aplicación, generando un enlace público para acceder a la web.
+
+Enlace público: https://vintagegamevault.netlify.app
+
+## Servicios externos
 
 La gestión y almacenamiento de imágenes se realiza a través de Cloudinary. Cuando los usuarios suben imágenes (por ejemplo, para su perfil), estas se almacenan y sirven desde Cloudinary mediante integración directa en el frontend.
 
