@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import productService from "../../services/productService";
 import { useCartContext } from "../../context/cartContext";
+import gameCover from "../../assets/Game-Cover.jpg";
 import './ProductDetail.css'
 
 const ProductDetail = () => {
@@ -22,13 +23,11 @@ const ProductDetail = () => {
     <section className="product-detail-page">
       <div className="product-detail-container">
         <div className="product-detail-image-wrapper">
-          {product.imageUrl && (
-            <img 
-              className="product-detail-image" 
-              src={product.imageUrl} 
-              alt={product.title} 
-            />
-          )}
+          <img 
+            className="product-detail-image" 
+            src={product.imageUrl || gameCover}
+            alt={product.title} 
+          />
         </div>
         <div className="product-detail-info">
           <h1 className="product-detail-title">{product.title}</h1>

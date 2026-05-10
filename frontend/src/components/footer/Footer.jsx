@@ -1,25 +1,23 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
 import subscriptionService from '../../services/subscriptionService'
 import './Footer.css'
 
 const Footer = () => {
   const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    setMessage('')
-    setError('')
     setIsSubmitting(true)
 
     try {
       const response = await subscriptionService.subscribe(email)
-      setMessage(response.message || 'Subscription created successfully')
+      toast.success(response.message || 'Subscription created successfully')
       setEmail('')
     } catch (submitError) {
-      setError(submitError.response?.data?.message || 'Error creating subscription')
+      toast.error(submitError.response?.data?.message || 'Error creating subscription')
     } finally {
       setIsSubmitting(false)
     }
@@ -31,27 +29,27 @@ const Footer = () => {
         <div className="footer__column">
           <h3 className="footer__column-title">About Us</h3>
           <ul className="footer__list">
-            <li><a href="#">Our Story</a></li>
-            <li><a href="#">How It Works</a></li>
-            <li><a href="#">FAQ</a></li>
+            <li><Link to="/about">Our Story</Link></li>
+            <li><Link to="/about#how-it-works">How It Works</Link></li>
+            <li><Link to="/about#our-mission">Our Mission</Link></li>
           </ul>
         </div>
 
         <div className="footer__column">
           <h3 className="footer__column-title">Contact Us</h3>
           <ul className="footer__list">
-            <li><a href="#">Support</a></li>
-            <li><a href="#">Shipping Info</a></li>
-            <li><a href="#">Returns</a></li>
+            <li><Link to="/contact#support">Support</Link></li>
+            <li><Link to="/contact#shipping-info">Shipping Info</Link></li>
+            <li><Link to="/contact#returns-period">Returns</Link></li>
           </ul>
         </div>
 
         <div className="footer__column">
           <h3 className="footer__column-title">Follow Us</h3>
           <ul className="footer__list">
-            <li><a href="#" aria-label="Instagram">Instagram</a></li>
-            <li><a href="#" aria-label="Twitter">Twitter</a></li>
-            <li><a href="#" aria-label="Facebook">Facebook</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a></li>
+            <li><a href="https://www.x.com/" target="_blank" rel="noreferrer" aria-label="Twitter">Twitter</a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">Facebook</a></li>
           </ul>
         </div>
       </div>
@@ -72,8 +70,6 @@ const Footer = () => {
             {isSubmitting ? 'Sending...' : 'Subscribe'}
           </button>
         </form>
-        {message && <p className="footer__success">{message}</p>}
-        {error && <p className="footer__error">{error}</p>}
       </div>
 
       <p className="footer__rights">Vintage Game Vault. All rights reserved 2026.</p>

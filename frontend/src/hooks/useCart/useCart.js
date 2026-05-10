@@ -1,24 +1,62 @@
+
 import { useCallback, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
+import productService from '../../services/productService'
+
 
 const useCart = () => {
 	const [cartItems, setCartItems] = useState([])
 
-	const addToCart = useCallback((product) => {
-		const productName = product?.title || product?.name || 'Game'
-		setCartItems((currentItems) => {
-			const existingProduct = currentItems.find((item) => item._id === product._id)
+	const toValidStock = useCallback((value, fallback = 0) => {
+		const parsed = Number(value)
+		if (!Number.isFinite(parsed)) {
+			return fallback
+		}
+		return Math.max(0, Math.floor(parsed))
+	}, [])
 
-			if (existingProduct) {
-				return currentItems.map((item) =>
-					item._id === product._id ? { ...item, quantity: item.quantity + 1 } : item,
-				)
+	const addToCart = useCallback(async (product) => {
+		const productName = product?.title || product?.name || 'Game'
+		try {
+			const latest = await productService.getProductById(product._id)
+			const stock = toValidStock(latest?.stock, toValidStock(product?.stock, 0))
+			let toastType = null
+			let toastMessage = ''
+			setCartItems((currentItems) => {
+				const existingProduct = currentItems.find((item) => item._id === product._id)
+				if (existingProduct) {
+					if (existingProduct.quantity >= stock) {
+						toastType = 'error'
+						toastMessage = `No more stock available for ${productName}`
+						return currentItems
+					}
+					toastType = 'success'
+					toastMessage = `${productName} added to cart`
+					return currentItems.map((item) =>
+						item._id === product._id ? { ...item, quantity: item.quantity + 1, stock } : item,
+					)
+				}
+				if (stock < 1) {
+					toastType = 'error'
+					toastMessage = `No stock available for ${productName}`
+					return currentItems
+				}
+				toastType = 'success'
+				toastMessage = `${productName} added to cart`
+				return [...currentItems, { ...product, stock, quantity: 1 }]
+			})
+
+			if (toastType === 'success') {
+				toast.success(toastMessage)
 			}
 
-			return [...currentItems, { ...product, quantity: 1 }]
-		})
-		toast.success(`${productName} added to cart`)
-	}, [])
+			if (toastType === 'error') {
+				toast.error(toastMessage)
+			}
+		} catch {
+			toast.error(`Error checking stock for ${productName}`)
+		}
+	}, [toValidStock])
 
 	const removeFromCart = useCallback((productId) => {
 		setCartItems((currentItems) => currentItems.filter((item) => item._id !== productId))
@@ -28,16 +66,37 @@ const useCart = () => {
 		setCartItems([])
 	}, [])
 
-	const updateQuantity = useCallback((productId, quantity) => {
+	const updateQuantity = useCallback(async (productId, quantity) => {
 		if (quantity <= 0) {
 			removeFromCart(productId)
 			return
 		}
 
-		setCartItems((currentItems) =>
-			currentItems.map((item) => (item._id === productId ? { ...item, quantity } : item)),
-		)
-	}, [removeFromCart])
+		try {
+			const latest = await productService.getProductById(productId)
+
+			setCartItems((currentItems) => {
+				const itemToUpdate = currentItems.find((item) => item._id === productId)
+				if (!itemToUpdate) {
+					return currentItems
+				}
+				const stock = toValidStock(latest?.stock, toValidStock(itemToUpdate?.stock, 0))
+
+				const productName = itemToUpdate?.title || itemToUpdate?.name || 'Game'
+				const isIncreasing = quantity > itemToUpdate.quantity
+				if (isIncreasing && quantity > stock) {
+					toast.error(`No more stock available for ${productName}`)
+					return currentItems
+				}
+
+				return currentItems.map((item) =>
+					item._id === productId ? { ...item, quantity, stock } : item,
+				)
+			})
+		} catch {
+			toast.error('Error checking stock')
+		}
+	}, [removeFromCart, toValidStock])
 
 	const totalItems = useMemo(
 		() => cartItems.reduce((total, item) => total + item.quantity, 0),

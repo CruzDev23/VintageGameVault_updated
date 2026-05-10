@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useCartContext } from '../../context/cartContext'
+import gameCover from '../../assets/Game-Cover.jpg'
 import './GameCard.css'
 
 const GameCard = ({ game }) => {
@@ -15,7 +16,7 @@ const GameCard = ({ game }) => {
   return (
     <div className="game-card" onClick={() => navigate(`/shop/${_id}`)}>
       <img
-        src={imageUrl || 'https://placehold.co/300x200?text=No+Image'}
+        src={imageUrl || gameCover}
         alt={title}
         className="game-card__image"
       />

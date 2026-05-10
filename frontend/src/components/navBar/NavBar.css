@@ -63,11 +63,14 @@
 .navbar__link {
 	padding: var(--spacing-md) var(--spacing-lg);
 	border-radius: var(--border-radius);
+	border: none;
+	background-color: transparent;
 	color: #334155;
 	font-family: var(--little-pixel-font);
 	font-weight: 600;
 	font-size: 18px;
 	text-decoration: none;
+	cursor: pointer;
 	transition: background-color 0.2s ease, color 0.2s ease;
 }
 

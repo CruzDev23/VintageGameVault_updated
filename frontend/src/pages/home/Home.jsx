@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import GameCard from '../../components/gameCard/GameCard'
 import useGames from '../../hooks/useGames/useGames'
 import { useAuth } from '../../context/authContext'
+import { motion } from 'framer-motion'
 import './Home.css'
 
 
@@ -20,7 +21,31 @@ const Home = () => {
       </section>
       <section className="home-section">
         <h2 className="home-section-title">🕹️Explore our Collection🕹️</h2>
-         {isLoading && <p className="home-message home-message--loading">Loading highlights...</p>}
+        {isLoading && (
+          <section className="home-highlight-grid home-highlight-grid--loading" aria-label="Loading highlights">
+            {Array.from({ length: 10 }).map((_, index) => (
+              <motion.article
+                key={index}
+                className="home-highlight-skeleton"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: [0.55, 1, 0.55], y: 0 }}
+                transition={{
+                  duration: 1.2,
+                  delay: index * 0.04,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <div className="home-highlight-skeleton__image" />
+                <div className="home-highlight-skeleton__content">
+                  <span className="home-highlight-skeleton__line home-highlight-skeleton__line--title" />
+                  <span className="home-highlight-skeleton__line" />
+                  <span className="home-highlight-skeleton__line home-highlight-skeleton__line--price" />
+                </div>
+              </motion.article>
+            ))}
+          </section>
+        )}
         {error && <p className="home-error">{error}</p>}
         {!isLoading && !error && (
           <div className="home-highlight-grid">

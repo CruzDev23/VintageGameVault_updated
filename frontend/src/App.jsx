@@ -8,6 +8,8 @@ import ProductDetail from './pages/productDetail/ProductDetail'
 import Checkout from './pages/checkout/Checkout'
 import MyVault from './pages/myVault/MyVault'
 import UploadProduct from './pages/uploadProduct/UploadProduct'
+import AboutUs from './pages/about-us/AboutUs'
+import ContactUs from './pages/contact-us/ContactUs'
 import ProtectedRoutes from './components/routes/ProtectedRoutes'
 import Layout from './components/layout/Layout'
 
@@ -18,6 +20,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/about" element={<AboutUs />} />
+        <Route path="/contact" element={<ContactUs />} />
         <Route path="/shop/:id" element={<ProductDetail />} />
         <Route path="/login" element={<LoginForm />} />
       <Route path="/register" element={<RegisterForm />} />

@@ -6,6 +6,7 @@
 	border-radius: 16px;
 	background-color: #ffffff;
 	font-family: var(--little-pixel-font);
+	line-height: 1.5;
 	box-sizing: border-box;
 }
 
@@ -24,6 +25,7 @@
 .checkout-page__message {
 	margin: 0;
 	color: #334155;
+	line-height: 1.6;
 }
 
 .checkout-summary {
@@ -47,6 +49,7 @@
 .checkout-summary__item {
 	margin: 5.6px 0;
 	color: #334155;
+	line-height: 1.6;
 }
 
 .checkout-summary__total {

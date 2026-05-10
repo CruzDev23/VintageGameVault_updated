@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { useCartContext } from "../../context/cartContext";
+import orderService from "../../services/orderService";
+import Tooltip from "../../components/tooltip/Tooltip";
+import "../../components/tooltip/Tooltip.css";
 import "./Checkout.css";
 
 const Checkout = () => {
@@ -15,6 +19,7 @@ const Checkout = () => {
     cvv: "",
   });
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [tooltip, setTooltip] = useState(null);
 
   const canSubmit = useMemo(() => {
     return (
@@ -34,25 +39,61 @@ const Checkout = () => {
     setCustomerData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (!canSubmit) return;
 
-    setOrderPlaced(true);
-    clearCart();
+    try {
+      await orderService.createOrder({
+        products: cartItems.map((item) => ({
+          productId: item._id,
+          quantity: item.quantity,
+          price: item.price,
+        })),
+        totalPrice,
+        shippingAddress: customerData.address,
+      });
+      setOrderPlaced(true);
+      clearCart();
+    } catch {
+      setTooltip({ message: "Error placing order. Please try again.", type: "error" });
+    }
   };
 
   if (orderPlaced) {
     return (
-      <section className="checkout-page checkout-page--state">
-        <h1 className="checkout-page__title">Order confirmed</h1>
-        <p className="checkout-page__message">Thank you for your purchase. We have sent the summary to the provided email.</p>
-      </section>
+      <motion.section
+        className="checkout-page checkout-page--state"
+        initial={{ opacity: 0, scale: 0.96, y: 30 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+      >
+        <motion.h1
+          className="checkout-page__title"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.35 }}
+        >
+          Order confirmed
+        </motion.h1>
+        <motion.p
+          className="checkout-page__message"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.35 }}
+        >
+          Thank you for your purchase. We have sent the summary to the provided email.
+        </motion.p>
+      </motion.section>
     );
   }
 
   return (
     <section className="checkout-page">
+      {tooltip && (
+        <Tooltip message={tooltip.message} type={tooltip.type} onClose={() => setTooltip(null)} />
+      )}
       <h1 className="checkout-page__title">Checkout</h1>
 
       {totalItems === 0 ? (

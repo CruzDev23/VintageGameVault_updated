@@ -49,39 +49,29 @@ Carga el catálogo de videojuegos retro desde `src/data/Game_Data_Excel_Real.csv
 
 ## Endpoints
 
-### Usuarios — `api/v1/users`
 
-- **POST** `/register` — Registrar nuevo usuario
-- **POST** `/login` — Iniciar sesión y obtener token JWT
-- **GET** `/profile` — Ver perfil del usuario autenticado 🔒
-- **PUT** `/update` — Actualizar datos del perfil 🔒
-
-### Productos — `api/v1/products`
-
-- **GET** `/` — Listar todos los productos _(filtros opcionales: `platform`, `genre`, `minPrice`, `maxPrice`)_
-- **GET** `/:id` — Obtener un producto por su ID
-- **POST** `/` — Crear un nuevo producto 🔒 Admin
-- **PUT** `/:id` — Actualizar un producto existente 🔒 Admin
-- **DELETE** `/:id` — Eliminar un producto 🔒 Admin
-
-### Colección de juegos — `api/v1/user-games`
-
-- **GET** `/` — Ver los juegos guardados por el usuario 🔒
-- **POST** `/` — Añadir un juego a la colección del usuario 🔒
-- **PUT** `/:id` — Actualizar el estado de un juego (ej. "playing", "completed") 🔒
-- **DELETE** `/:id` — Eliminar un juego de la colección 🔒
-
-### Pedidos — `api/v1/orders`
-
-- **GET** `/` — Ver todos los pedidos del usuario 🔒
-- **GET** `/:id` — Ver un pedido concreto por su ID 🔒
-- **POST** `/` — Crear un nuevo pedido 🔒
-- **PUT** `/:id` — Actualizar el estado de un pedido 🔒
-
-### Suscripciones — `api/v1/subscriptions`
-
-- **POST** `/` — Crear una nueva suscripción 🔒
-- **DELETE** `/` — Cancelar una suscripción por email (enviar `{ email }` en el body) 🔒
+### Endpoints
+| Recurso | Método | Endpoint | Descripción | Auth |
+| :--- | :--- | :--- | :--- | :--- |
+| **Usuarios** | `POST` | `/api/v1/users/register` | Registrar nuevo usuario | |
+| **Usuarios** | `POST` | `/api/v1/users/login` | Iniciar sesión y obtener token JWT | |
+| **Usuarios** | `GET` | `/api/v1/users/profile` | Ver perfil del usuario autenticado | 🔒 |
+| **Usuarios** | `PUT` | `/api/v1/users/update` | Actualizar datos del perfil | 🔒 |
+| **Productos** | `GET` | `/api/v1/products/` | Listar productos (filtros: `platform`, `genre`, `price`) | |
+| **Productos** | `GET` | `/api/v1/products/:id` | Obtener un producto por su ID | |
+| **Productos** | `POST` | `/api/v1/products/` | Crear un nuevo producto | 🔒 Admin |
+| **Productos** | `PUT` | `/api/v1/products/:id` | Actualizar un producto existente | 🔒 Admin |
+| **Productos** | `DELETE` | `/api/v1/products/:id` | Eliminar un producto | 🔒 Admin |
+| **Colección** | `GET` | `/api/v1/user-games/` | Ver los juegos guardados por el usuario | 🔒 |
+| **Colección** | `POST` | `/api/v1/user-games/` | Añadir un juego a la colección | 🔒 |
+| **Colección** | `PUT` | `/api/v1/user-games/:id` | Actualizar estado (ej. "playing", "completed") | 🔒 |
+| **Colección** | `DELETE` | `/api/v1/user-games/:id` | Eliminar un juego de la colección | 🔒 |
+| **Pedidos** | `GET` | `/api/v1/orders/` | Ver todos los pedidos del usuario | 🔒 |
+| **Pedidos** | `GET` | `/api/v1/orders/:id` | Ver un pedido concreto por su ID | 🔒 |
+| **Pedidos** | `POST` | `/api/v1/orders/` | Crear un nuevo pedido | 🔒 |
+| **Pedidos** | `PUT` | `/api/v1/orders/:id` | Actualizar el estado de un pedido | 🔒 |
+| **Suscripciones** | `POST` | `/api/v1/subscriptions/` | Crear una nueva suscripción | 🔒 |
+| **Suscripciones** | `DELETE` | `/api/v1/subscriptions/` | Cancelar suscripción (enviar `{ email }` en body) | 🔒 |
 
 > Las suscripciones permiten a los usuarios acceder a beneficios exclusivos y contenido premium dentro de la plataforma.
 

@@ -60,6 +60,10 @@ La gestión y almacenamiento de imágenes se realiza a través de Cloudinary. Cu
 ## Limitaciones actuales
 - No se han añadido imágenes a los juegos por cuestiones de tiempo, ya que implicaba buscar y asociar manualmente la imagen correspondiente a cada título del catálogo.
 
+## Mejoras visuales implementadas
+- Imagen de portada de stock (`Game-Cover.jpg`) como fallback en GameCard y ProductDetail cuando la base de datos no contiene imagen del juego.
+- Animaciones suaves con Framer Motion en estados de carga (skeleton screens) y confirmación de compra exitosa.
+
 ## Dependencias principales
 - React 19+
 - Vite
@@ -69,6 +73,7 @@ La gestión y almacenamiento de imágenes se realiza a través de Cloudinary. Cu
 - React Hook Form
 - React Hot Toast
 - Lucide React
+- Framer Motion
 
 
 ## Buenas prácticas

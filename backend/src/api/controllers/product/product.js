@@ -2,7 +2,7 @@ const Product = require('../../models/product');
 
 const addProduct = async (req, res) => {
     try {
-        const { title, platform, price, stock, year, genre } = req.body;
+        const { title, platform, price, stock, year, genre, imageUrl, description } = req.body;
 
         if (
             title == null ||
@@ -29,7 +29,9 @@ const addProduct = async (req, res) => {
             price,
             stock,
             year,
-            genre
+            genre,
+            imageUrl,
+            description
         });
 
         await newProduct.save();
@@ -78,7 +80,7 @@ const viewingProducts = async (req, res) => {
 const updateProduct = async (req, res) => {
     try {
         const { id } = req.params;
-        const { title, platform, price, stock, year, genre } = req.body;
+        const { title, platform, price, stock, year, genre, imageUrl, description } = req.body;
 
 
         const updateData = {};
@@ -104,6 +106,8 @@ const updateProduct = async (req, res) => {
         }
         if (year) updateData.year = year;
         if (genre !== undefined) updateData.genre = genre;
+        if (imageUrl !== undefined) updateData.imageUrl = imageUrl;
+        if (description !== undefined) updateData.description = description;
 
 
         if (Object.keys(updateData).length === 0) {

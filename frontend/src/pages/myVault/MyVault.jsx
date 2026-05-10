@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../../services/api";
-import uploadImageToCloudinary from "../../services/cloudinary";
+import cloudinaryService from "../../services/cloudinary";
 import "./MyVault.css";
 
 const MyVault = () => {
@@ -12,6 +12,7 @@ const MyVault = () => {
   const [newImg, setNewImg] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [imgError, setImgError] = useState("");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -23,7 +24,7 @@ const MyVault = () => {
         setUser(userRes.data.user);
         setNewImg(userRes.data.user.img || "");
         setOrders(ordersRes.data || []);
-      } catch (err) {
+      } catch {
         setError("Failed to load vault data");
       } finally {
         setLoading(false);
@@ -38,27 +39,23 @@ const MyVault = () => {
     }
   };
 
-  const handleUploadToCloudinary = async () => {
-    if (!selectedFile) return;
+  const handleSaveImg = async () => {
+    setImgError("");
     setUploading(true);
     try {
-      const url = await uploadImageToCloudinary(selectedFile);
-      setNewImg(url);
-    } catch (err) {
-      setError(err.message || "Failed to upload image");
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  const handleUpdateImg = async () => {
-    try {
-      const res = await api.put("/users", { img: newImg });
+      let urlToSave = newImg;
+      if (selectedFile) {
+        urlToSave = await cloudinaryService.uploadImage(selectedFile);
+      }
+      const res = await api.put("/users/update", { img: urlToSave });
       setUser(res.data.user);
+      setNewImg(urlToSave);
       setEditingImg(false);
       setSelectedFile(null);
-    } catch {
-      setError("Failed to update image");
+    } catch (err) {
+      setImgError(err.response?.data?.message || "Failed to update image");
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -99,18 +96,11 @@ const MyVault = () => {
                 accept="image/*"
                 onChange={handleFileChange}
               />
-              <button className="my-vault__button" onClick={handleUploadToCloudinary} disabled={uploading || !selectedFile}>
-                {uploading ? "Uploading..." : "Upload to Cloudinary"}
+              {imgError && <p className="my-vault__message my-vault__message--error">{imgError}</p>}
+              <button className="my-vault__button" onClick={handleSaveImg} disabled={uploading || (!selectedFile && !newImg)}>
+                {uploading ? "Saving..." : "Save"}
               </button>
-              <input
-                className="my-vault__input"
-                type="url"
-                value={newImg}
-                onChange={(e) => setNewImg(e.target.value)}
-                placeholder="Image URL"
-              />
-              <button className="my-vault__button" onClick={handleUpdateImg}>Save</button>
-              <button className="my-vault__button my-vault__button--secondary" onClick={() => setEditingImg(false)}>Cancel</button>
+              <button className="my-vault__button my-vault__button--secondary" onClick={() => { setEditingImg(false); setImgError(""); }}>Cancel</button>
             </div>
           ) : (
             <button className="my-vault__button" onClick={() => setEditingImg(true)}>Change Avatar</button>

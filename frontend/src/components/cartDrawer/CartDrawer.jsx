@@ -45,6 +45,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
                     type="button"
                     onClick={() => updateQuantity(item._id, item.quantity + 1)}
                     aria-label="Increase quantity"
+                    disabled={Number.isFinite(Number(item.stock)) && item.quantity >= Number(item.stock)}
                   >
                     +
                   </button>

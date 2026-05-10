@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import logo from '../../assets/VintageGameVault_logo.png'
-import { NavLink } from 'react-router-dom'
 import { useAuth } from '../../context/authContext'
 import CartDrawer from '../cartDrawer/CartDrawer'
 import { useNavigate } from 'react-router-dom'
@@ -21,6 +20,11 @@ const NavBar = () => {
         { name: 'Register', path: '/register', requiresAuth: false, hideWhenAuth: true },
     ]
 
+    const handleNavigation = (path) => {
+        navigate(path)
+        window.location.reload()
+    }
+
     const visibleLinks = navigationLinks.filter((link) => {
         if (link.requiresAuth && !isAuthenticated) {
             return false
@@ -36,18 +40,19 @@ const NavBar = () => {
   return (
     <nav className="navbar">
             <div className="navbar__brand">
-                <img className="navbar__logo" src={logo} alt="Vintage Game Vault Logo" onClick={() => navigate('/')} />
+                <img className="navbar__logo" src={logo} alt="Vintage Game Vault Logo" onClick={() => handleNavigation('/')} />
             </div>
             <h1 className="navbar__title">Vintage Game Vault</h1>
             <ul className="navbar__links">
                 {visibleLinks.map((item) => (
                     <li className="navbar__item" key={item.path}>
-                        <NavLink
-                            to={item.path}
-                            end={item.path === '/'}
-                            className={({ isActive }) => (isActive ? 'navbar__link active-link' : 'navbar__link')}>
+                        <button
+                            className="navbar__link"
+                            onClick={() => handleNavigation(item.path)}
+                            type="button"
+                        >
                             {item.name}
-                        </NavLink>
+                        </button>
                     </li>
                 ))}
                 <li className="navbar__item navbar__item--cart">

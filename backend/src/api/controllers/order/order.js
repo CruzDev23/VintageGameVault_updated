@@ -1,11 +1,32 @@
 const Order = require('../../models/order');
+const Product = require('../../models/product');
+
 
 const createOrder = async (req, res) => {
     try {
         const userId = req.userId;
         const { products, totalPrice, shippingAddress } = req.body;
+
+        for (const item of products) {
+            const product = await Product.findById(item.productId);
+            if (!product) {
+                return res.status(404).json({ message: `Product not found: ${item.productId}` });
+            }
+            if (item.quantity > product.stock) {
+                return res.status(400).json({ message: `Not enough stock for product: ${product.title}` });
+            }
+        }
+
+        for (const item of products) {
+            await Product.findByIdAndUpdate(
+                item.productId,
+                { $inc: { stock: -item.quantity } },
+                { new: true }
+            );
+        }
+
         const newOrder = await Order.create({ userId, products, totalPrice, shippingAddress });
-         return res.status(201).json(newOrder);
+        return res.status(201).json(newOrder);
     } catch (error) {
         return res.status(500).json({ message: 'Error creating order', error });
     }

@@ -1,16 +1,17 @@
 .my-vault {
 	width: 100%;
-	max-width: 1100px;
+	max-width: 900px;
 	height: auto;
-	min-height: 500px;
-	margin: 40px auto;
+	min-height: 280px;
+	margin: 18px auto;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	padding: var(--spacing-lg) var(--spacing-md) var(--spacing-xl);
+	justify-content: flex-start;
+	padding: 24px 18px 28px;
 	background-color: #ffffff;
-	border-radius: 30px;
+	border-radius: 22px;
 	font-family: var(--little-pixel-font);
+	line-height: 1.5;
 	box-sizing: border-box;
 }
 
@@ -28,31 +29,39 @@
 	margin: var(--spacing-lg) 0 var(--spacing-sm);
 	color: #1f2937;
 	font-family: var(--little-pixel-font);
+	padding-bottom: var(--spacing-md);
+	border-bottom: 3px solid #532929;
 }
 
 .my-vault__card,
 .my-vault__order-item {
 	height: auto;
-	min-height: 400px;
+	min-height: 150px;
 	background-color: #ffffff;
-	border: 1px solid #cbd5e1;
+	border: 3px solid #000000;
 	border-radius: var(--border-radius);
 	padding: var(--spacing-md);
 }
 
 .my-vault__avatar {
-	width: 88px;
-	height: 88px;
+	width: 180px;
+	height: 180px;
 	border-radius: 999px;
 	object-fit: cover;
 	display: block;
-	margin-bottom: var(--spacing-sm);
+	margin: 0 auto;
+	margin-bottom: var(--spacing-lg);
 	border: 2px solid #cbd5e1;
 }
 
 .my-vault__line {
 	margin: var(--spacing-xs) 0;
 	color: #334155;
+	line-height: 1.6;
+}
+
+.my-vault__card .my-vault__line + .my-vault__line {
+	margin-top: var(--spacing-md);
 }
 
 .my-vault__actions {
@@ -83,10 +92,33 @@
 	color: #ffffff;
 	font-weight: 600;
 	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.my-vault__button:hover {
+	background-color: #115e59;
+	transform: scale(1.04);
 }
 
 .my-vault__button--secondary {
 	background-color: #475569;
+}
+
+.my-vault__button--secondary:hover {
+	background-color: #334155;
+}
+
+.my-vault__card > .my-vault__button {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-width: 220px;
+	min-height: 56px;
+	padding: var(--spacing-sm) var(--spacing-md);
+	font-size: 16px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 50px;
 }
 
 .my-vault__orders {
@@ -94,11 +126,13 @@
 	margin: 0;
 	padding: 0;
 	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 13px;
 }
 
 .my-vault__message {
 	color: #334155;
+	line-height: 1.6;
 }
 
 .my-vault__message--loading {
@@ -141,6 +175,7 @@
   }
 
 	.my-vault__orders {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 11px;
 	}
 
@@ -180,9 +215,9 @@
   }
 
 	.my-vault__avatar {
-		width: 76px;
-		height: 76px;
-		margin-bottom: 10px;
+		width: 148px;
+		height: 148px;
+		margin-bottom: 18px;
 	}
 
 	.my-vault__line {
@@ -207,7 +242,15 @@
 		min-height: 44px;
 	}
 
+	.my-vault__card > .my-vault__button {
+		width: auto;
+		min-width: 200px;
+		min-height: 52px;
+		font-size: 15px;
+	}
+
 	.my-vault__orders {
+		grid-template-columns: 1fr;
 		gap: 9px;
 	}
 
@@ -246,8 +289,8 @@
   }
 
 	.my-vault__avatar {
-		width: 68px;
-		height: 68px;
+		width: 124px;
+		height: 124px;
 	}
 
 	.my-vault__line,
@@ -262,6 +305,12 @@
 
 	.my-vault__button {
 		font-size: 13px;
+	}
+
+	.my-vault__card > .my-vault__button {
+		min-width: 180px;
+		min-height: 48px;
+		font-size: 14px;
 	}
 }
 
@@ -285,6 +334,16 @@
 	.my-vault__card,
 	.my-vault__order-item {
 		padding: 8px;
+	}
+
+	.my-vault__avatar {
+		width: 112px;
+		height: 112px;
+	}
+
+	.my-vault__card > .my-vault__button {
+		min-width: 170px;
+		min-height: 46px;
 	}
 
   .my-vault__card > *:not(:last-child) {

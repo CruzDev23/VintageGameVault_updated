@@ -36,7 +36,7 @@ const LoginForm = () => {
       login(response.token)
       setIsLoading(false)
       navigate('/shop')
-    } catch (error) {
+    } catch {
       setIsLoading(false)
       setErrorMsg('Email or password is incorrect. Please try again.')
     }
