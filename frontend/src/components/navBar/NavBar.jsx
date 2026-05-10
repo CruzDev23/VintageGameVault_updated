@@ -22,7 +22,6 @@ const NavBar = () => {
 
     const handleNavigation = (path) => {
         navigate(path)
-        window.location.reload()
     }
 
     const visibleLinks = navigationLinks.filter((link) => {
