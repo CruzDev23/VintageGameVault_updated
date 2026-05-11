@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import './App.css'
 import Home from './pages/home/Home'
 import Shop from './pages/shop/Shop'
@@ -15,9 +15,11 @@ import Layout from './components/layout/Layout'
 
 
 function App() {
+  const location = useLocation()
+
   return (
     <Layout>
-      <Routes>
+      <Routes location={location} key={location.key}>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/about" element={<AboutUs />} />

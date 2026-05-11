@@ -141,7 +141,7 @@ const Checkout = () => {
           />
           <br />
 
-          <label htmlFor="address">Direccion</label>
+          <label htmlFor="address">Address</label>
           <br />
           <textarea
             id="address"

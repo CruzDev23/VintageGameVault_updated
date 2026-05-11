@@ -30,15 +30,6 @@
 	pointer-events: none;
 }
 
-.contact-kicker {
-	margin: 0 0 10px;
-	font-family: var(--little-pixel-font);
-	font-size: 13px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	color: #0f766e;
-}
-
 .contact-title {
 	margin: 0 0 14px;
 	font-family: var(--pixel-font);
@@ -140,10 +131,6 @@
 
 	.contact-title {
 		font-size: 24px;
-	}
-
-	.contact-kicker {
-		font-size: 12px;
 	}
 
 	.contact-card__title {

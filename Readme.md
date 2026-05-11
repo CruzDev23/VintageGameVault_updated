@@ -12,7 +12,7 @@ VintageGameVault es una plataforma web para la compra, gestión y colección de 
 - Carrito de compra y pedidos
 - Gestión de colección personal de juegos
 - Subida de productos con imágenes (admin)
-- Suscripción a contenido premium
+- Imagen de stock por defecto para juegos sin imagen disponible
 
 ## Estructura del repositorio
 

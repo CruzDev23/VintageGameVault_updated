@@ -1,7 +1,6 @@
 .my-vault {
 	width: 100%;
 	max-width: 900px;
-	height: auto;
 	min-height: 280px;
 	margin: 18px auto;
 	display: flex;
@@ -35,7 +34,6 @@
 
 .my-vault__card,
 .my-vault__order-item {
-	height: auto;
 	min-height: 150px;
 	background-color: #ffffff;
 	border: 3px solid #000000;
@@ -175,7 +173,6 @@
   }
 
 	.my-vault__orders {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 11px;
 	}
 

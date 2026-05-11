@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { useParams, useNavigate } from "react-router-dom";
 import productService from "../../services/productService";
 import { useCartContext } from "../../context/cartContext";
@@ -17,7 +18,30 @@ const ProductDetail = () => {
     });
   }, [id]);
 
-  if (!product) return <h1 className="product-loading">Loading...</h1>;
+  if (!product) {
+    return (
+      <section className="product-loading" aria-label="Loading product detail">
+        <motion.article
+          className="product-loading__skeleton-card"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: [0.55, 1, 0.55], y: 0 }}
+          transition={{
+            duration: 1.2,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        >
+          <div className="product-loading__skeleton-image" />
+          <div className="product-loading__skeleton-content">
+            <span className="product-loading__skeleton-line product-loading__skeleton-line--title" />
+            <span className="product-loading__skeleton-line" />
+            <span className="product-loading__skeleton-line" />
+            <span className="product-loading__skeleton-line product-loading__skeleton-line--price" />
+          </div>
+        </motion.article>
+      </section>
+    )
+  }
 
   return (
     <section className="product-detail-page">

@@ -21,7 +21,9 @@ const NavBar = () => {
     ]
 
     const handleNavigation = (path) => {
-        navigate(path)
+        navigate(path, {
+            state: { remountKey: Date.now() },
+        })
     }
 
     const visibleLinks = navigationLinks.filter((link) => {
