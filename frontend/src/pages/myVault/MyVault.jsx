@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 import cloudinaryService from "../../services/cloudinary";
+import GameGrid from "../../components/gameGrid/GameGrid";
 import userGameService from "../../services/userGameService";
 import "./MyVault.css";
 
@@ -86,7 +87,7 @@ const MyVault = () => {
     return (
       <section className="my-vault my-vault--state">
         <h1 className="my-vault__title">My Vault</h1>
-		<p className="my-vault__message my-vault__message--loading">Loading...</p>
+        <GameGrid isLoading />
       </section>
     );
   }
