@@ -4,7 +4,8 @@ const Order = require('../../models/order');
 
 jest.mock('../../models/order', () => ({
     find: jest.fn(),
-    create: jest.fn()
+    create: jest.fn(),
+    findOneAndDelete: jest.fn()
 }));
 
 jest.mock('../../../middlewares/authUser/authUser', () => (req, res, next) => {
@@ -54,5 +55,30 @@ describe('GET /api/v1/orders', () => {
 
         expect(res.status).toBe(500);
         expect(res.body).toHaveProperty('message', 'Error retrieving orders');
+    });
+});
+
+describe('DELETE /api/v1/orders/:id', () => {
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+
+    it('should return 200 when order is deleted successfully', async () => {
+        Order.findOneAndDelete.mockResolvedValue({ _id: 'order-1', userId: 'mock-user-id' });
+
+        const res = await request(app).delete('/api/v1/orders/order-1');
+
+        expect(res.status).toBe(200);
+        expect(res.body).toHaveProperty('message', 'Order deleted successfully');
+        expect(res.body.order).toHaveProperty('_id', 'order-1');
+    });
+
+    it('should return 404 when order is not found', async () => {
+        Order.findOneAndDelete.mockResolvedValue(null);
+
+        const res = await request(app).delete('/api/v1/orders/order-404');
+
+        expect(res.status).toBe(404);
+        expect(res.body).toHaveProperty('message', 'Order not found');
     });
 });

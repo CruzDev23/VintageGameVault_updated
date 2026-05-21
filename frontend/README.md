@@ -1,4 +1,3 @@
-
 # VintageGameVault Frontend
 
 VintageGameVault es una plataforma web que permite a los usuarios explorar, comprar, vender y suscribirse a videojuegos retro de distintas consolas y épocas. La aplicación está diseñada para ofrecer una experiencia intuitiva y moderna, facilitando la adquisición de títulos clásicos.
@@ -79,6 +78,13 @@ La gestión y almacenamiento de imágenes se realiza a través de Cloudinary. Cu
 ## Buenas prácticas
 - Usa componentes reutilizables y hooks personalizados para lógica compartida.
 - Sigue las reglas de ESLint para mantener un código limpio y consistente.
+
+## Cambios recientes (Mayo 2026)
+
+- La edición y borrado de juegos solo está disponible desde la sección **MyVault**.
+- Si un juego no tiene stock, en su detalle aparece un botón **Add to Wishlist**. Si ya está en la wishlist, se muestra **Remove from Wishlist** para quitarlo.
+- Al añadir un juego a la wishlist, aparece un toast: "Added to wishlist succesfully"
+- Al quitarlo de la wishlist, aparece un toast: "Removed from wishlist."
 
 
 

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import api from "../../services/api";
 import cloudinaryService from "../../services/cloudinary";
+import userGameService from "../../services/userGameService";
 import "./MyVault.css";
 
 const MyVault = () => {
   const [user, setUser] = useState(null);
   const [orders, setOrders] = useState([]);
+  const [userGames, setUserGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [editingImg, setEditingImg] = useState(false);
@@ -13,17 +15,22 @@ const MyVault = () => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [imgError, setImgError] = useState("");
+  const [deletingId, setDeletingId] = useState("");
+  const [gamesError, setGamesError] = useState("");
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [userRes, ordersRes] = await Promise.all([
+        const [userRes, ordersRes, gamesRes] = await Promise.all([
           api.get("/users/profile"),
           api.get("/orders"),
+          userGameService.getUserGames(),
         ]);
         setUser(userRes.data.user);
         setNewImg(userRes.data.user.img || "");
         setOrders(ordersRes.data || []);
+        const games = Array.isArray(gamesRes) ? gamesRes : [];
+        setUserGames(games);
       } catch {
         setError("Failed to load vault data");
       } finally {
@@ -58,6 +65,22 @@ const MyVault = () => {
       setUploading(false);
     }
   };
+
+  const handleDeleteUserGame = async (id) => {
+    setGamesError("");
+    setDeletingId(id);
+    try {
+      await userGameService.deleteUserGame(id);
+      setUserGames((prev) => prev.filter((game) => game._id !== id));
+    } catch (err) {
+      setGamesError(err.response?.data?.message || "Failed to delete game");
+    } finally {
+      setDeletingId("");
+    }
+  };
+
+  const wishlistedGames = userGames.filter((userGame) => userGame.status === "wishlisted");
+  const myGameList = userGames.filter((userGame) => userGame.status !== "wishlisted");
 
   if (loading) {
     return (
@@ -123,6 +146,61 @@ const MyVault = () => {
           ))}
         </ul>
       )}
+
+      <div className="my-vault__games-parallel">
+        <div className="my-vault__games-column">
+          <h2 className="my-vault__section-title">Wishlisted Games</h2>
+          {wishlistedGames.length === 0 ? (
+            <p className="my-vault__message">No wishlisted games yet.</p>
+          ) : (
+            <ul className="my-vault__orders my-vault__orders--single-column">
+              {wishlistedGames.map((userGame) => (
+                <li className="my-vault__order-item" key={userGame._id}>
+                  <p className="my-vault__line"><strong>Title:</strong> {(userGame.productId || userGame.gameId)?.title || "Unknown game"}</p>
+                  <p className="my-vault__line"><strong>Platform:</strong> {(userGame.productId || userGame.gameId)?.platform || "-"}</p>
+                  <p className="my-vault__line"><strong>Status:</strong> Wishlisted</p>
+                  <div className="my-vault__actions">
+                    <button
+                      className="my-vault__button my-vault__button--delete"
+                      onClick={() => handleDeleteUserGame(userGame._id)}
+                      disabled={deletingId === userGame._id}
+                    >
+                      {deletingId === userGame._id ? "Deleting..." : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="my-vault__games-column">
+          <h2 className="my-vault__section-title">My Game List</h2>
+          {gamesError && <p className="my-vault__message my-vault__message--error">{gamesError}</p>}
+          {myGameList.length === 0 ? (
+            <p className="my-vault__message">You have not added games to your list yet.</p>
+          ) : (
+            <ul className="my-vault__orders my-vault__orders--single-column">
+              {myGameList.map((userGame) => (
+                <li className="my-vault__order-item" key={userGame._id}>
+                  <p className="my-vault__line"><strong>Title:</strong> {(userGame.productId || userGame.gameId)?.title || "Unknown game"}</p>
+                  <p className="my-vault__line"><strong>Platform:</strong> {(userGame.productId || userGame.gameId)?.platform || "-"}</p>
+                  <p className="my-vault__line"><strong>Status:</strong> Selling</p>
+                  <div className="my-vault__actions">
+                    <button
+                      className="my-vault__button my-vault__button--delete"
+                      onClick={() => handleDeleteUserGame(userGame._id)}
+                      disabled={deletingId === userGame._id}
+                    >
+                      {deletingId === userGame._id ? "Deleting..." : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
     </section>
   );
 };

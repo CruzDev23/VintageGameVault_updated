@@ -1,9 +1,20 @@
 const Subscription = require('../../models/subscription');
-const { subscribe } = require('./subscription');
+const {
+	subscribe,
+	getSubscriptions,
+	getSubscriptionById,
+	updateSubscription,
+	unsubscribe
+} = require('./subscription');
 
 jest.mock('../../models/subscription', () => ({
 	exists: jest.fn(),
-	create: jest.fn()
+	create: jest.fn(),
+	find: jest.fn(),
+	findById: jest.fn(),
+	findOne: jest.fn(),
+	findByIdAndUpdate: jest.fn(),
+	findByIdAndDelete: jest.fn()
 }));
 
 const makeReq = (email) => ({ body: email === undefined ? {} : { email } });
@@ -79,5 +90,96 @@ describe('Subscription Controller', () => {
 
 		expect(res.status).toHaveBeenCalledWith(500);
 		expect(res.json).toHaveBeenCalledWith({ message: 'Error creating subscription' });
+	});
+
+	it('should return all subscriptions', async () => {
+		const req = {};
+		const res = makeRes();
+		const list = [{ _id: 'sub-1', email: 'a@test.com' }];
+
+		Subscription.find.mockReturnValue({
+			sort: jest.fn().mockResolvedValue(list)
+		});
+
+		await getSubscriptions(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res.json).toHaveBeenCalledWith(list);
+	});
+
+	it('should return subscription by id', async () => {
+		const req = { params: { id: 'sub-1' } };
+		const res = makeRes();
+
+		Subscription.findById.mockResolvedValue({ _id: 'sub-1', email: 'a@test.com' });
+
+		await getSubscriptionById(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res.json).toHaveBeenCalledWith({ _id: 'sub-1', email: 'a@test.com' });
+	});
+
+	it('should return 404 when subscription by id is not found', async () => {
+		const req = { params: { id: 'sub-404' } };
+		const res = makeRes();
+
+		Subscription.findById.mockResolvedValue(null);
+
+		await getSubscriptionById(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(404);
+		expect(res.json).toHaveBeenCalledWith({ message: 'Subscription not found' });
+	});
+
+	it('should update a subscription', async () => {
+		const req = { params: { id: 'sub-1' }, body: { email: ' NEW@Test.com ' } };
+		const res = makeRes();
+
+		Subscription.findOne.mockResolvedValue(null);
+		Subscription.findByIdAndUpdate.mockResolvedValue({ _id: 'sub-1', email: 'new@test.com' });
+
+		await updateSubscription(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res.json).toHaveBeenCalledWith({
+			message: 'Subscription updated successfully',
+			subscription: { _id: 'sub-1', email: 'new@test.com' }
+		});
+	});
+
+	it('should return 409 when updating with duplicated email', async () => {
+		const req = { params: { id: 'sub-1' }, body: { email: 'dup@test.com' } };
+		const res = makeRes();
+
+		Subscription.findOne.mockResolvedValue({ _id: 'sub-2', email: 'dup@test.com' });
+
+		await updateSubscription(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(409);
+		expect(res.json).toHaveBeenCalledWith({ message: 'Email is already subscribed' });
+	});
+
+	it('should delete a subscription', async () => {
+		const req = { params: { id: 'sub-1' } };
+		const res = makeRes();
+
+		Subscription.findByIdAndDelete.mockResolvedValue({ _id: 'sub-1' });
+
+		await unsubscribe(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res.json).toHaveBeenCalledWith({ message: 'Subscription deleted successfully' });
+	});
+
+	it('should return 404 when deleting a non-existing subscription', async () => {
+		const req = { params: { id: 'sub-404' } };
+		const res = makeRes();
+
+		Subscription.findByIdAndDelete.mockResolvedValue(null);
+
+		await unsubscribe(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(404);
+		expect(res.json).toHaveBeenCalledWith({ message: 'Subscription not found' });
 	});
 });

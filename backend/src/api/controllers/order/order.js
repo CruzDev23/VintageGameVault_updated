@@ -34,8 +34,8 @@ const createOrder = async (req, res) => {
 
 const getOrders = async (req, res) => {
     try {
-        const userId = req.userId;
-        const orders = await Order.find({ userId }).populate('products.productId');
+        const query = req.userRole === 'admin' ? {} : { userId: req.userId };
+        const orders = await Order.find(query).populate('products.productId');
         return res.json(orders);
     } catch (error) {
         res.status(500).json({ message: 'Error retrieving orders', error });
@@ -44,9 +44,9 @@ const getOrders = async (req, res) => {
 
 const getOrderById = async (req, res) => {
     try {
-        const userId = req.userId;
         const { id } = req.params;
-        const order = await Order.findOne({ _id: id, userId }).populate('products.productId');
+        const query = req.userRole === 'admin' ? { _id: id } : { _id: id, userId: req.userId };
+        const order = await Order.findOne(query).populate('products.productId');
 
         if(!order){
             return res.status(404).json({ message: 'Order not found' });
@@ -59,12 +59,12 @@ const getOrderById = async (req, res) => {
 
 const updateOrderStatus = async (req, res) => {
     try {
-        const userId = req.userId;
         const { id } = req.params;
         const { status } = req.body;
+        const query = req.userRole === 'admin' ? { _id: id } : { _id: id, userId: req.userId };
 
         const updatedOrder = await Order.findOneAndUpdate(
-            { _id: id, userId },
+            query,
             { status },
             { new: true, runValidators: true }
         ).populate('products.productId');
@@ -78,9 +78,30 @@ const updateOrderStatus = async (req, res) => {
     }
 }
 
+const deleteOrder = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const query = req.userRole === 'admin' ? { _id: id } : { _id: id, userId: req.userId };
+
+        const deletedOrder = await Order.findOneAndDelete(query);
+
+        if (!deletedOrder) {
+            return res.status(404).json({ message: 'Order not found' });
+        }
+
+        return res.json({
+            message: 'Order deleted successfully',
+            order: deletedOrder
+        });
+    } catch (error) {
+        return res.status(500).json({ message: 'Error deleting order', error });
+    }
+}
+
 module.exports = {
     createOrder,
     getOrders,
     getOrderById,
-    updateOrderStatus
+    updateOrderStatus,
+    deleteOrder
 };

@@ -1,11 +1,12 @@
 const productRouter = require('express').Router();
 const { addProduct, viewingProducts, getProductById, updateProduct, deleteProduct } = require('../controllers/product/product');
-const authProduct = require('../../middlewares/authProduct/authProduct');
+const authUser = require('../../middlewares/authUser/authUser');
+const authorizeRoles = require('../../middlewares/authorizeRoles/authorizeRoles');
 
-productRouter.post('/', authProduct, addProduct);
+productRouter.post('/', authUser, authorizeRoles('admin'), addProduct);
 productRouter.get('/', viewingProducts);
 productRouter.get('/:id', getProductById);
-productRouter.put('/:id', authProduct, updateProduct);
-productRouter.delete('/:id', authProduct, deleteProduct);
+productRouter.put('/:id', authUser, authorizeRoles('admin'), updateProduct);
+productRouter.delete('/:id', authUser, authorizeRoles('admin'), deleteProduct);
 
 module.exports = productRouter;

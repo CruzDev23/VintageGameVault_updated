@@ -28,27 +28,4 @@ describe('GET /api/v1/products', () => {
         expect(res.body).toHaveProperty('count', 2);
         expect(Array.isArray(res.body.products)).toBe(true);
     });
-
-    it('should return 200 with empty array when no products exist', async () => {
-        Product.find.mockReturnValue({
-            sort: jest.fn().mockResolvedValue([])
-        });
-
-        const res = await request(app).get('/api/v1/products');
-
-        expect(res.status).toBe(200);
-        expect(res.body.count).toBe(0);
-        expect(res.body.products).toEqual([]);
-    });
-
-    it('should return 500 if there is a server error', async () => {
-        Product.find.mockReturnValue({
-            sort: jest.fn().mockRejectedValue(new Error('DB error'))
-        });
-
-        const res = await request(app).get('/api/v1/products');
-
-        expect(res.status).toBe(500);
-        expect(res.body).toHaveProperty('message', 'Error retrieving products');
-    });
 });

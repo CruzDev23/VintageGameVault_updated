@@ -6,12 +6,18 @@ describe('JWT Utility', () => {
     });
 
     it(`Should generate and verify a valid JWT token`, () => {
-        const userId = 'user-id-123';
-        const token = generateToken(userId);
+        const userData = {
+            _id: 'user-id-123',
+            role: 'admin',
+            isActive: true
+        };
+        const token = generateToken(userData);
 
         expect(typeof token).toBe('string');
         const decoded = verifyToken(token);
-        expect(decoded.userId).toBe(userId);
+        expect(decoded.userId).toBe(userData._id);
+        expect(decoded.role).toBe('admin');
+        expect(decoded.isActive).toBe(true);
     });
 
     it(`Should throw error for invalid token`, () => {

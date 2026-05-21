@@ -2,6 +2,7 @@ import { useState } from "react";
 import Tooltip from "../../components/tooltip/Tooltip";
 import "../../components/tooltip/Tooltip.css";
 import productService from "../../services/productService";
+import userGameService from "../../services/userGameService";
 import cloudinaryService from "../../services/cloudinary";
 import "./UploadProduct.css";
 
@@ -31,13 +32,21 @@ const UploadProduct = () => {
         imageUrl = await cloudinaryService.uploadImage(selectedFile);
       }
 
-      await productService.createProduct({
+      const product = await productService.createProduct({
         ...formData,
         price: Number(formData.price),
         stock: Number(formData.stock),
         year: Number(formData.year),
         imageUrl,
       });
+
+  
+      if (product && (product._id || product.product?._id)) {
+        const productId = product._id || product.product._id;
+        try {
+          await userGameService.addUserGame({ productId, status: "owned" });
+        } catch {}
+      }
 
       setTooltip({ message: "Product uploaded!", type: "success" });
       setFormData({ title: "", platform: "NES", price: "", stock: "", year: "" });

@@ -1,7 +1,15 @@
 const User = require('../../models/user');
 const bcrypt = require('bcrypt');
 const { generateToken } = require('../../../utils/jwt');
-const { registerUser, updateUser, loginUser, getUserProfile } = require('./user');
+const {
+    registerUser,
+    updateUser,
+    loginUser,
+    getUserProfile,
+    getUsers,
+    getUserById,
+    deleteUser
+} = require('./user');
 
 jest.mock('../../models/user', () => {
     const MockUser = jest.fn().mockImplementation((data) => ({
@@ -11,6 +19,8 @@ jest.mock('../../models/user', () => {
 
     MockUser.findOne = jest.fn();
     MockUser.findByIdAndUpdate = jest.fn();
+    MockUser.findByIdAndDelete = jest.fn();
+    MockUser.find = jest.fn();
     return MockUser;
 });
 
@@ -44,11 +54,16 @@ describe('User Controller', () => {
 
         User.findOne.mockResolvedValue(null);
         bcrypt.hash.mockResolvedValue('hashed-password');
+        generateToken.mockReturnValue('fake-jwt-token');
 
         await registerUser(req, res);
 
         expect(res.status).toHaveBeenCalledWith(201);
-        expect(res.json).toHaveBeenCalledWith({ token: expect.any(String), message: 'User registered successfully' });
+        expect(generateToken).toHaveBeenCalledWith(expect.objectContaining({
+            username: 'testuser',
+            email: 'test@example.com'
+        }));
+        expect(res.json).toHaveBeenCalledWith({ token: 'fake-jwt-token', message: 'User registered successfully' });
     });
 
     it('should return 404 when updating a user that does not exist', async () => {
@@ -102,7 +117,10 @@ describe('User Controller', () => {
 
         expect(User.findOne).toHaveBeenCalledWith({ email: 'test@example.com' });
         expect(bcrypt.compare).toHaveBeenCalledWith('123456', 'hashed-password');
-        expect(generateToken).toHaveBeenCalledWith('user-123');
+        expect(generateToken).toHaveBeenCalledWith(expect.objectContaining({
+            _id: 'user-123',
+            email: 'test@example.com'
+        }));
         expect(res.json).toHaveBeenCalledWith({
             message: 'Login successful',
             token: 'fake-jwt-token',
@@ -141,6 +159,71 @@ it('should fetch the user profile successfully', async () => {
                 _id: 'user-123',
                 username: 'testuser',
                 email: 'test@example.com'
+            }
+        });
+    });
+
+    it('should fetch users list successfully', async () => {
+        const req = {};
+        const res = {
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+        };
+
+        User.find.mockReturnValue({
+            select: jest.fn().mockResolvedValue([
+                { _id: 'user-1', username: 'u1', email: 'u1@test.com' }
+            ])
+        });
+
+        await getUsers(req, res);
+
+        expect(res.json).toHaveBeenCalledWith({
+            users: [{ _id: 'user-1', username: 'u1', email: 'u1@test.com' }]
+        });
+    });
+
+    it('should fetch one user by id successfully', async () => {
+        const req = { params: { id: 'user-1' } };
+        const res = {
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+        };
+
+        User.findById = jest.fn().mockReturnValue({
+            select: jest.fn().mockResolvedValue({ _id: 'user-1', username: 'u1', email: 'u1@test.com' })
+        });
+
+        await getUserById(req, res);
+
+        expect(res.json).toHaveBeenCalledWith({
+            user: { _id: 'user-1', username: 'u1', email: 'u1@test.com' }
+        });
+    });
+
+    it('should delete own user successfully', async () => {
+        const req = { userId: 'user-1', params: { id: 'user-1' } };
+        const res = {
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+        };
+
+        User.findByIdAndDelete.mockResolvedValue({
+            _id: 'user-1',
+            username: 'u1',
+            email: 'u1@test.com',
+            img: 'avatar.png'
+        });
+
+        await deleteUser(req, res);
+
+        expect(res.json).toHaveBeenCalledWith({
+            message: 'User deleted successfully',
+            user: {
+                _id: 'user-1',
+                username: 'u1',
+                email: 'u1@test.com',
+                img: 'avatar.png'
             }
         });
     });

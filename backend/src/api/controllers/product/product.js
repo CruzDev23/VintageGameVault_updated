@@ -1,7 +1,9 @@
 const Product = require('../../models/product');
+const { VALID_PLATFORMS } = require('../../../constants/platforms');
 
 const addProduct = async (req, res) => {
     try {
+        const userId = req.userId;
         const { title, platform, price, stock, year, genre, imageUrl, description } = req.body;
 
         if (
@@ -14,8 +16,7 @@ const addProduct = async (req, res) => {
             return res.status(400).json({ message: 'Title, platform, price, stock, and year are required' });
         }
 
-        const validPlatforms = ['NES', 'SNES', 'N64', 'Genesis', 'PS1', 'GameBoy', 'Mega Drive', 'Game Boy', 'Master System', 'Dreamcast', 'Game Gear', 'Saturn'];
-        if (!validPlatforms.includes(platform)) {
+        if (!VALID_PLATFORMS.includes(platform)) {
             return res.status(400).json({ message: 'Invalid platform' });
         }
 
@@ -23,12 +24,30 @@ const addProduct = async (req, res) => {
             return res.status(400).json({ message: 'Price must be positive and stock cannot be negative' });
         }
 
+
+        const existingProduct = await Product.findOne({ title, platform });
+        if (existingProduct) {
+            existingProduct.stock += stock;
+            if (price) existingProduct.price = price;
+            if (year) existingProduct.year = year;
+            if (genre) existingProduct.genre = genre;
+            if (imageUrl) existingProduct.imageUrl = imageUrl;
+            if (description) existingProduct.description = description;
+            await existingProduct.save();
+            return res.status(200).json({
+                message: 'Product stock updated',
+                product: existingProduct
+            });
+        }
+
+
         const newProduct = new Product({
             title,
             platform,
             price,
             stock,
             year,
+            createdBy: userId,
             genre,
             imageUrl,
             description
@@ -79,6 +98,7 @@ const viewingProducts = async (req, res) => {
 
 const updateProduct = async (req, res) => {
     try {
+        const userId = req.userId;
         const { id } = req.params;
         const { title, platform, price, stock, year, genre, imageUrl, description } = req.body;
 
@@ -86,8 +106,7 @@ const updateProduct = async (req, res) => {
         const updateData = {};
         if (title) updateData.title = title;
         if (platform) {
-            const validPlatforms = ['NES', 'SNES', 'N64', 'Genesis', 'PS1', 'GameBoy', 'Mega Drive', 'Game Boy', 'Master System', 'Dreamcast', 'Game Gear', 'Saturn'];
-            if (!validPlatforms.includes(platform)) {
+            if (!VALID_PLATFORMS.includes(platform)) {
                 return res.status(400).json({ message: 'Invalid platform' });
             }
             updateData.platform = platform;
@@ -115,8 +134,17 @@ const updateProduct = async (req, res) => {
         }
 
     
-        const updatedProduct = await Product.findByIdAndUpdate(
-            id,
+        const product = await Product.findById(id);
+        if (!product) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        if (String(product.createdBy) !== String(userId)) {
+            return res.status(403).json({ message: 'You can only edit your own products' });
+        }
+
+        const updatedProduct = await Product.findOneAndUpdate(
+            { _id: id, createdBy: userId },
             updateData,
             { new: true, runValidators: true }
         );
@@ -159,9 +187,19 @@ const getProductById = async (req, res) => {
 
 const deleteProduct = async (req, res) => {
     try {
+        const userId = req.userId;
         const { id } = req.params;
 
-        const deletedProduct = await Product.findByIdAndDelete(id);
+        const product = await Product.findById(id);
+        if (!product) {
+            return res.status(404).json({ message: 'Product not found' });
+        }
+
+        if (String(product.createdBy) !== String(userId)) {
+            return res.status(403).json({ message: 'You can only delete your own products' });
+        }
+
+        const deletedProduct = await Product.findOneAndDelete({ _id: id, createdBy: userId });
 
         if (!deletedProduct) {
             return res.status(404).json({ message: 'Product not found' });

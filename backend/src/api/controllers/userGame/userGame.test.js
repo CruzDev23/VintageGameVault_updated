@@ -1,5 +1,6 @@
 const UserGame = require('../../models/userGame');
-const { addUserGame, getUserGames, updateUserGame, deleteUserGame } = require("./userGame");
+const Product = require('../../models/product');
+const { addUserGame, getUserGames, getUserGameById, updateUserGame, deleteUserGame } = require("./userGame");
 
 jest.mock('../../models/userGame', () =>{
     const MockUserGame = jest.fn().mockImplementation((data) => ({
@@ -13,11 +14,22 @@ jest.mock('../../models/userGame', () =>{
 
     MockUserGame.create = jest.fn();
     MockUserGame.find = jest.fn();
+    MockUserGame.findOne = jest.fn();
     MockUserGame.findById = jest.fn();
     MockUserGame.findOneAndUpdate = jest.fn();
     MockUserGame.findOneAndDelete = jest.fn();
+    MockUserGame.deleteMany = jest.fn();
 
     return MockUserGame;
+});
+
+jest.mock('../../models/product', () => {
+    const MockProduct = jest.fn();
+
+    MockProduct.findOne = jest.fn();
+    MockProduct.findOneAndDelete = jest.fn();
+
+    return MockProduct;
 });
 
 describe('UserGame Controller', () =>{
@@ -118,6 +130,36 @@ describe('UserGame Controller', () =>{
         expect(res.json).toHaveBeenCalledWith(updatedUserGame);
     });
 
+    it('Should get one user game by id successfully', async () => {
+        const req = {
+            userId: 'user-id-123',
+            params: {
+                id: 'mock-usergame-id'
+            }
+        };
+
+        const res = {
+            json: jest.fn().mockReturnThis(),
+            status: jest.fn().mockReturnThis()
+        };
+
+        const userGame = {
+            _id: 'mock-usergame-id',
+            userId: 'user-id-123',
+            gameId: 'game-id-123',
+            status: 'completed'
+        };
+
+        UserGame.findOne.mockReturnValue({
+            populate: jest.fn().mockResolvedValue(userGame)
+        });
+
+        await getUserGameById(req, res);
+
+        expect(UserGame.findOne).toHaveBeenCalledWith({ _id: 'mock-usergame-id', userId: 'user-id-123' });
+        expect(res.json).toHaveBeenCalledWith(userGame);
+    });
+
     it(`Should delete user game successfully`, async () =>{
         const req ={
             userId: 'user-id-123',
@@ -139,10 +181,40 @@ describe('UserGame Controller', () =>{
         };
 
         UserGame.findOneAndDelete.mockResolvedValue(deletedUserGame);
+        Product.findOne.mockResolvedValue(null);
         await deleteUserGame(req, res);
 
         expect(UserGame.findOneAndDelete).toHaveBeenCalledWith({ _id: 'mock-usergame-id', userId: 'user-id-123' });
         expect(res.json).toHaveBeenCalledWith({ message: 'User game deleted successfully' });
-    })
+    });
+
+    it('Should delete the related product when the user owns it', async () => {
+        const req = {
+            userId: 'user-id-123',
+            params: {
+                id: 'mock-usergame-id'
+            }
+        };
+
+        const res = {
+            json: jest.fn().mockReturnThis(),
+            status: jest.fn().mockReturnThis()
+        };
+
+        UserGame.findOneAndDelete.mockResolvedValue({
+            _id: 'mock-usergame-id',
+            userId: 'user-id-123',
+            gameId: 'mock-product-id'
+        });
+        Product.findOne.mockResolvedValue({ _id: 'mock-product-id', createdBy: 'user-id-123' });
+        Product.findOneAndDelete.mockResolvedValue({ _id: 'mock-product-id' });
+
+        await deleteUserGame(req, res);
+
+        expect(Product.findOne).toHaveBeenCalledWith({ _id: 'mock-product-id', createdBy: 'user-id-123' });
+        expect(UserGame.deleteMany).toHaveBeenCalledWith({ gameId: 'mock-product-id' });
+        expect(Product.findOneAndDelete).toHaveBeenCalledWith({ _id: 'mock-product-id', createdBy: 'user-id-123' });
+        expect(res.json).toHaveBeenCalledWith({ message: 'User game deleted successfully' });
+    });
 
 });

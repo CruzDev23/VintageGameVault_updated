@@ -17,7 +17,11 @@ const Footer = () => {
       toast.success(response.message || 'Subscription created successfully')
       setEmail('')
     } catch (submitError) {
-      toast.error(submitError.response?.data?.message || 'Error creating subscription')
+      const errorMessage = submitError.response?.data?.message || 'Error creating subscription'
+      toast.error(errorMessage)
+      if (submitError.response?.status === 409) {
+        setEmail('')
+      }
     } finally {
       setIsSubmitting(false)
     }

@@ -2,8 +2,25 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const AuthContext = createContext(null);
 
+const decodeToken = (token) => {
+	try {
+		const parts = token.split('.');
+		const payload = parts[1];
+
+		const decodedPayload = atob(payload);
+
+		const data = JSON.parse(decodedPayload);
+
+		return data;
+	} catch (error) {
+		console.error('Error decodificando token:', error);
+		return null;
+	}
+};
+
 function AuthProvider({ children }) {
 	const [token, setToken] = useState(null);
+	const [userRole, setUserRole] = useState(null);
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
 	const [isLoading, setIsLoading] = useState(true);
 
@@ -13,6 +30,8 @@ function AuthProvider({ children }) {
 		if (storedToken) {
 			setToken(storedToken);
 			setIsAuthenticated(true);
+			const decoded = decodeToken(storedToken);
+			setUserRole(decoded?.role || null);
 		}
 
 		setIsLoading(false);
@@ -22,11 +41,14 @@ function AuthProvider({ children }) {
 		localStorage.setItem("token", newToken);
 		setToken(newToken);
 		setIsAuthenticated(true);
+		const decoded = decodeToken(newToken);
+		setUserRole(decoded?.role || null);
 	};
 
 	const logout = () => {
 		localStorage.removeItem("token");
 		setToken(null);
+		setUserRole(null);
 		setIsAuthenticated(false);
 	};
 
@@ -34,6 +56,7 @@ function AuthProvider({ children }) {
 		<AuthContext.Provider
 			value={{
 				token,
+				userRole,
 				isAuthenticated,
 				isLoading,
 				login,

@@ -25,7 +25,7 @@ const registerUser = async (req, res) => {
 
         await newUser.save();
         res.status(201).json({ 
-            token: generateToken(newUser._id),
+            token: generateToken(newUser),
             message: 'User registered successfully'
          });
 
@@ -97,7 +97,7 @@ const loginUser = async (req, res) => {
             return res.status(400).json({ message: 'Invalid credentials' });
         }
 
-        const token = generateToken(user._id);
+        const token = generateToken(user);
 
         res.json({
             message: 'Login successful',
@@ -129,9 +129,67 @@ const getUserProfile = async (req, res) => {
     }
 };
 
+const getUsers = async (_req, res) => {
+    try {
+        const users = await User.find().select('-password');
+        return res.json({ users });
+    } catch (error) {
+        console.error('Get users error:', error);
+        return res.status(500).json({ message: 'Error fetching users' });
+    }
+};
+
+const getUserById = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const user = await User.findById(id).select('-password');
+
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        return res.json({ user });
+    } catch (error) {
+        console.error('Get user by id error:', error);
+        return res.status(500).json({ message: 'Error fetching user' });
+    }
+};
+
+const deleteUser = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (req.userRole !== 'admin' && String(req.userId) !== String(id)) {
+            return res.status(403).json({ message: 'You can only delete your own user' });
+        }
+
+        const deletedUser = await User.findByIdAndDelete(id);
+
+        if (!deletedUser) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        return res.json({
+            message: 'User deleted successfully',
+            user: {
+                _id: deletedUser._id,
+                username: deletedUser.username,
+                email: deletedUser.email,
+                img: deletedUser.img
+            }
+        });
+    } catch (error) {
+        console.error('Delete user error:', error);
+        return res.status(500).json({ message: 'Error deleting user' });
+    }
+};
+
 module.exports = {
     registerUser,
     updateUser,
     loginUser,
-    getUserProfile
+    getUserProfile,
+    getUsers,
+    getUserById,
+    deleteUser
 };
