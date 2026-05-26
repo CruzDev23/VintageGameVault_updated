@@ -26,12 +26,9 @@ const createAuthMiddleware = (errorPrefix = 'Token verification failed:') => {
         try {
             const decoded = jwt.verify(token, secret);
 
-            if (decoded.isActive === false) {
-                return res.status(403).json({ message: 'User account is inactive' });
-            }
-
+            const normalizedRole = String(decoded.role || 'user').trim().toLowerCase();
             req.userId = decoded.userId;
-            req.userRole = decoded.role || 'user';
+            req.userRole = normalizedRole === 'admin' ? 'admin' : 'user';
             req.user = decoded;
             next();
         } catch (err) {

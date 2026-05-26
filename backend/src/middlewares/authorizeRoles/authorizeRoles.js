@@ -4,8 +4,11 @@ const authorizeRoles = (...allowedRoles) => {
             return res.status(401).json({ message: 'Authentication required' });
         }
 
-        if (!allowedRoles.includes(req.userRole)) {
-            return res.status(403).json({ message: 'Forbidden' });
+        const normalizedUserRole = String(req.userRole).trim().toLowerCase();
+        const normalizedAllowedRoles = allowedRoles.map((role) => String(role).trim().toLowerCase());
+
+        if (!normalizedAllowedRoles.includes(normalizedUserRole)) {
+            return res.status(403).json({ message: 'Unable to upload product' });
         }
 
         return next();

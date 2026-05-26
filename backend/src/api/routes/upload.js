@@ -3,8 +3,7 @@ const router = express.Router();
 
 const { uploadImage } = require('../controllers/upload/uploadController');
 const authUser = require('../../middlewares/authUser/authUser');
-const authorizeRoles = require('../../middlewares/authorizeRoles/authorizeRoles');
 
-router.post('/', authUser, authorizeRoles('admin'), uploadImage);
+router.post('/', authUser, uploadImage);
 
 module.exports = router;

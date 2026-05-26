@@ -3,7 +3,7 @@ const { addProduct, viewingProducts, getProductById, updateProduct, deleteProduc
 const authUser = require('../../middlewares/authUser/authUser');
 const authorizeRoles = require('../../middlewares/authorizeRoles/authorizeRoles');
 
-productRouter.post('/', authUser, authorizeRoles('admin'), addProduct);
+productRouter.post('/', authUser, addProduct);
 productRouter.get('/', viewingProducts);
 productRouter.get('/:id', getProductById);
 productRouter.put('/:id', authUser, authorizeRoles('admin'), updateProduct);

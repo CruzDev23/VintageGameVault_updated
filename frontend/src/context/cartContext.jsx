@@ -1,10 +1,13 @@
 import { createContext, useContext } from "react";
 import useCart from "../hooks/useCart/useCart";
+import { useAuth } from "./authContext";
 
 const CartContext = createContext(null);
 
 const CartProvider = ({ children }) => {
-	const cart = useCart();
+	const { isAuthenticated, userId } = useAuth();
+	const storageKey = isAuthenticated && userId ? `vintage-cart:${userId}` : null;
+	const cart = useCart(storageKey);
 
 	return (
 		<CartContext.Provider

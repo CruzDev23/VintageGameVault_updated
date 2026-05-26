@@ -1,11 +1,37 @@
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import productService from '../../services/productService'
 
 
-const useCart = () => {
+const useCart = (storageKey = null) => {
 	const [cartItems, setCartItems] = useState([])
+
+	useEffect(() => {
+		if (!storageKey) {
+			setCartItems([])
+			return
+		}
+
+		try {
+			const stored = localStorage.getItem(storageKey)
+			setCartItems(stored ? JSON.parse(stored) : [])
+		} catch {
+			setCartItems([])
+		}
+	}, [storageKey])
+
+	useEffect(() => {
+		if (!storageKey) {
+			return
+		}
+
+		try {
+			localStorage.setItem(storageKey, JSON.stringify(cartItems))
+		} catch {
+			return
+		}
+	}, [cartItems, storageKey])
 
 	const toValidStock = useCallback((value, fallback = 0) => {
 		const parsed = Number(value)
@@ -62,9 +88,12 @@ const useCart = () => {
 		setCartItems((currentItems) => currentItems.filter((item) => item._id !== productId))
 	}, [])
 
-	const clearCart = useCallback(() => {
+	const clearCart = useCallback((options = { removeStored: true }) => {
 		setCartItems([])
-	}, [])
+		if (options.removeStored && storageKey) {
+			localStorage.removeItem(storageKey)
+		}
+	}, [storageKey])
 
 	const updateQuantity = useCallback(async (productId, quantity) => {
 		if (quantity <= 0) {

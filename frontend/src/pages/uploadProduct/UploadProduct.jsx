@@ -25,6 +25,7 @@ const UploadProduct = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       let imageUrl;
       if (selectedFile) {
@@ -51,8 +52,9 @@ const UploadProduct = () => {
       setTooltip({ message: "Product uploaded!", type: "success" });
       setFormData({ title: "", platform: "NES", price: "", stock: "", year: "" });
       setSelectedFile(null);
-    } catch {
-      setTooltip({ message: "Error uploading product", type: "error" });
+    } catch (error) {
+      const message = error?.response?.data?.message || "Error uploading product";
+      setTooltip({ message, type: "error" });
     } finally {
       setUploadingImage(false);
     }
@@ -89,7 +91,7 @@ const UploadProduct = () => {
 
           <div className="upload-product-form__field">
             <label className="upload-product-form__label" htmlFor="price">Price</label>
-            <input className="upload-product-form__input" id="price" name="price" type="number" step="0.01" min="0" value={formData.price} onChange={handleChange} required />
+            <input className="upload-product-form__input" id="price" name="price" type="number" step="0.01" min="0.01" value={formData.price} onChange={handleChange} required />
             {formData.price !== "" && Number(formData.price) < 0 && (
               <span className="upload-product-form__error">Price can't be negative</span>
             )}

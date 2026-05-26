@@ -1,14 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import logo from '../../assets/VintageGameVault_logo.png'
 import { useAuth } from '../../context/authContext'
+import { useCartContext } from '../../context/cartContext'
 import CartDrawer from '../cartDrawer/CartDrawer'
 import { useNavigate } from 'react-router-dom'
 import './NavBar.css'
 
 const NavBar = () => {
     const { isAuthenticated, logout } = useAuth()
+    const { clearCart } = useCartContext()
     const [isCartOpen, setIsCartOpen] = useState(false)
     const navigate = useNavigate()
+
+    useEffect(() => {
+        if (!isAuthenticated) {
+            setIsCartOpen(false)
+            clearCart({ removeStored: false })
+        }
+    }, [isAuthenticated, clearCart])
+
+    const handleLogout = () => {
+        setIsCartOpen(false)
+        clearCart({ removeStored: false })
+        logout()
+    }
 
     const navigationLinks = [
         { name: 'Home', path: '/', requiresAuth: false },
@@ -64,7 +79,7 @@ const NavBar = () => {
 
                 {isAuthenticated && (
                     <li className="navbar__item">
-                        <button className="navbar__button navbar__button--logout" onClick={logout}>Close session</button>
+                        <button className="navbar__button navbar__button--logout" onClick={handleLogout}>Close session</button>
                     </li>
                 )}
             </ul>

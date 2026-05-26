@@ -21,6 +21,7 @@ const decodeToken = (token) => {
 function AuthProvider({ children }) {
 	const [token, setToken] = useState(null);
 	const [userRole, setUserRole] = useState(null);
+	const [userId, setUserId] = useState(null);
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
 	const [isLoading, setIsLoading] = useState(true);
 
@@ -32,6 +33,7 @@ function AuthProvider({ children }) {
 			setIsAuthenticated(true);
 			const decoded = decodeToken(storedToken);
 			setUserRole(decoded?.role || null);
+			setUserId(decoded?.userId || null);
 		}
 
 		setIsLoading(false);
@@ -43,12 +45,14 @@ function AuthProvider({ children }) {
 		setIsAuthenticated(true);
 		const decoded = decodeToken(newToken);
 		setUserRole(decoded?.role || null);
+		setUserId(decoded?.userId || null);
 	};
 
 	const logout = () => {
 		localStorage.removeItem("token");
 		setToken(null);
 		setUserRole(null);
+		setUserId(null);
 		setIsAuthenticated(false);
 	};
 
@@ -57,6 +61,7 @@ function AuthProvider({ children }) {
 			value={{
 				token,
 				userRole,
+				userId,
 				isAuthenticated,
 				isLoading,
 				login,

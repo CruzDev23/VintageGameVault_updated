@@ -4,9 +4,7 @@ const cloudinaryService = {
     async uploadImage(file) {
         const formData = new FormData();
         formData.append("image", file);
-        const response = await api.post("/upload", formData, {
-            headers: { "Content-Type": undefined },
-        });
+        const response = await api.post("/upload", formData);
         return response.data.url;
     },
 };
