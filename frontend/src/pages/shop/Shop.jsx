@@ -1,12 +1,13 @@
 import FilterBar from '../../components/filterBar/FilterBar'
 import GameGrid from '../../components/gameGrid/GameGrid'
 import useGames from '../../hooks/useGames/useGames'
+import productService from '../../services/productService'
 import { useEffect, useMemo, useState } from 'react'
 import './Shop.css'
 
 const Shop = () => {
   const GAMES_PER_PAGE = 10
-  const { games, isLoading, error, setParams } = useGames()
+  const { games, isLoading, error, setParams, refreshGames } = useGames()
   const [searchTerm, setSearchTerm] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
 
@@ -48,10 +49,25 @@ const Shop = () => {
     return visibleGames.slice(startIndex, endIndex)
   }, [visibleGames, currentPage])
 
+  const handleDeleteGame = async (productId) => {
+    try {
+      const response = await productService.deleteProduct(productId)
+      await refreshGames()
+      return response?.product || null
+    } catch (deleteError) {
+      throw deleteError
+    }
+  }
+
   return (
     <div className="shop-page">
       <FilterBar onFilterChange={handleFilterChange} />
-      <GameGrid games={paginatedGames} isLoading={isLoading} error={error} />
+      <GameGrid
+        games={paginatedGames}
+        isLoading={isLoading}
+        error={error}
+        onDeleteGame={handleDeleteGame}
+      />
 
       {!isLoading && !error && visibleGames.length > 0 && (
         <div className="shop-pagination">

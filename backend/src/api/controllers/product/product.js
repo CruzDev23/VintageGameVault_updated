@@ -187,7 +187,6 @@ const getProductById = async (req, res) => {
 
 const deleteProduct = async (req, res) => {
     try {
-        const userId = req.userId;
         const { id } = req.params;
 
         const product = await Product.findById(id);
@@ -195,19 +194,16 @@ const deleteProduct = async (req, res) => {
             return res.status(404).json({ message: 'Product not found' });
         }
 
-        if (String(product.createdBy) !== String(userId)) {
-            return res.status(403).json({ message: 'You can only delete your own products' });
+        if (Number(product.stock) <= 0) {
+            return res.status(400).json({ message: 'Product has no stock to decrement' });
         }
 
-        const deletedProduct = await Product.findOneAndDelete({ _id: id, createdBy: userId });
-
-        if (!deletedProduct) {
-            return res.status(404).json({ message: 'Product not found' });
-        }
+        product.stock = Number(product.stock) - 1;
+        await product.save();
 
         res.json({
-            message: 'Product deleted successfully',
-            product: deletedProduct
+            message: 'Product stock decremented successfully',
+            product
         });
 
     } catch (error) {

@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')).render(
       <CartProvider>
         <BrowserRouter>
           <App />
-          <Toaster position="top-right" toastOptions={{ duration: 2000 }} />
+          <Toaster position="center" toastOptions={{ duration: 2000 }} />
         </BrowserRouter>
       </CartProvider>
     </AuthProvider>

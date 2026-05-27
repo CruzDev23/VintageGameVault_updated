@@ -77,6 +77,67 @@
 	background-color: #1d4ed8;
 }
 
+.game-card__button--delete {
+	margin-top: 8px;
+	background-color: #dc2626;
+}
+
+.game-card__button--delete:hover {
+	background-color: #b91c1c;
+}
+
+.game-card__button--delete:disabled {
+	background-color: #94a3b8;
+	cursor: not-allowed;
+}
+
+.game-card__button--secondary {
+	background-color: #475569;
+}
+
+.game-card__button--secondary:hover {
+	background-color: #334155;
+}
+
+.game-card__delete-toast {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 240px;
+}
+
+.game-card__delete-toast-text {
+	margin: 0;
+	color: #111827;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.game-card__delete-toast-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.game-card__delete-toast-button {
+	border: none;
+	border-radius: 6px;
+	padding: 8px 10px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.game-card__delete-toast-button--cancel {
+	background: #e5e7eb;
+	color: #1f2937;
+}
+
+.game-card__delete-toast-button--confirm {
+	background: #dc2626;
+	color: #ffffff;
+}
+
 @media (max-width: 1024px) {
 	.game-card {
 		max-width: 280px;

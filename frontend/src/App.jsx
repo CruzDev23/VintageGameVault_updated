@@ -8,6 +8,7 @@ import ProductDetail from './pages/productDetail/ProductDetail'
 import Checkout from './pages/checkout/Checkout'
 import MyVault from './pages/myVault/MyVault'
 import UploadProduct from './pages/uploadProduct/UploadProduct'
+import AdminDashboard from './pages/adminDashboard/AdminDashboard'
 import AboutUs from './pages/about-us/AboutUs'
 import ContactUs from './pages/contact-us/ContactUs'
 import ProtectedRoutes from './components/routes/ProtectedRoutes'
@@ -32,6 +33,7 @@ function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/vault" element={<MyVault />} />
           <Route path="/upload" element={<UploadProduct />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Route>
       </Routes>
     </Layout>

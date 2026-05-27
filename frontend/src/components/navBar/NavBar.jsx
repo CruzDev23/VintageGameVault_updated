@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import './NavBar.css'
 
 const NavBar = () => {
-    const { isAuthenticated, logout } = useAuth()
+    const { isAuthenticated, userRole, logout } = useAuth()
     const { clearCart } = useCartContext()
     const [isCartOpen, setIsCartOpen] = useState(false)
     const navigate = useNavigate()
@@ -31,6 +31,7 @@ const NavBar = () => {
         { name: 'Checkout', path: '/checkout', requiresAuth: true },
         { name: 'My Vault', path: '/vault', requiresAuth: true },
         { name: 'Upload Product', path: '/upload', requiresAuth: true },
+        { name: 'Admin Dashboard', path: '/admin', requiresAuth: true, requiredRole: 'admin' },
         { name: 'Login', path: '/login', requiresAuth: false, hideWhenAuth: true },
         { name: 'Register', path: '/register', requiresAuth: false, hideWhenAuth: true },
     ]
@@ -47,6 +48,10 @@ const NavBar = () => {
         }
 
         if (link.hideWhenAuth && isAuthenticated) {
+            return false
+        }
+
+        if (link.requiredRole && link.requiredRole !== userRole) {
             return false
         }
 

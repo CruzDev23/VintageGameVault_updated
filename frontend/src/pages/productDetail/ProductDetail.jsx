@@ -107,7 +107,7 @@ const ProductDetail = () => {
     return <ProductLoadingSkeleton />;
   }
 
-  const isOutOfStock = Number(product.stock) === 0;
+  const isOutOfStock = Number(product.stock) <= 0;
 
   return (
     <section className="product-detail-page">

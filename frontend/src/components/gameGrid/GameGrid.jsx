@@ -2,7 +2,7 @@ import GameCard from '../gameCard/GameCard'
 import { motion } from 'framer-motion'
 import './GameGrid.css'
 
-const GameGrid = ({ games = [], isLoading = false, error = '' }) => {
+const GameGrid = ({ games = [], isLoading = false, error = '', onDeleteGame }) => {
   if (isLoading) {
     return (
       <section className="game-grid game-grid--loading" aria-label="Loading games">
@@ -51,7 +51,7 @@ const GameGrid = ({ games = [], isLoading = false, error = '' }) => {
   return (
     <section className="game-grid">
       {games.map((game) => (
-        <GameCard key={game._id} game={game} />
+        <GameCard key={game._id} game={game} onDeleteGame={onDeleteGame} />
       ))}
     </section>
   )
