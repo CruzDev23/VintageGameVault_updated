@@ -29,7 +29,7 @@ const NavBar = () => {
         { name: 'Home', path: '/', requiresAuth: false },
         { name: 'Shop', path: '/shop', requiresAuth: false },
         { name: 'Checkout', path: '/checkout', requiresAuth: true },
-        { name: 'My Vault', path: '/vault', requiresAuth: true },
+        { name: 'My Vault', path: '/vault', requiresAuth: true, requiredRole: 'user' },
         { name: 'Upload Product', path: '/upload', requiresAuth: true },
         { name: 'Admin Dashboard', path: '/admin', requiresAuth: true, requiredRole: 'admin' },
         { name: 'Login', path: '/login', requiresAuth: false, hideWhenAuth: true },

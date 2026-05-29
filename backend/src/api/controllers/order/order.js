@@ -1,6 +1,6 @@
 const Order = require('../../models/order');
 const Product = require('../../models/product');
-
+const UserGame = require('../../models/userGame');
 
 const createOrder = async (req, res) => {
     try {
@@ -34,7 +34,8 @@ const createOrder = async (req, res) => {
 
 const getOrders = async (req, res) => {
     try {
-        const query = req.userRole === 'admin' ? {} : { userId: req.userId };
+        const includeAllForAdmin = req.userRole === 'admin' && String(req.query.scope || '').toLowerCase() === 'all';
+        const query = includeAllForAdmin ? {} : { userId: req.userId };
         const orders = await Order.find(query).populate('products.productId');
         return res.json(orders);
     } catch (error) {
@@ -72,6 +73,11 @@ const updateOrderStatus = async (req, res) => {
         if(!updatedOrder){
             return res.status(404).json({ message: 'Order not found' });
         };
+        if (status === 'cancelled' && updatedOrder) {
+            const userId = updatedOrder.userId;
+            const productIds = updatedOrder.products.map(p => p.productId?._id || p.productId);
+            await UserGame.deleteMany({ userId, gameId: { $in: productIds } });
+        }
         return res.json(updatedOrder);
     } catch (error) {
         return res.status(500).json({ message: 'Error updating order status', error });

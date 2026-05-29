@@ -1,0 +1,64 @@
+.admin-order-table {
+	background: rgba(255, 255, 255, 0.92);
+	border: 3px solid #532929;
+	border-radius: 14px;
+	padding: 16px 18px;
+	box-shadow: 0 6px 14px rgba(31, 41, 55, 0.08);
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	height: 70vh;
+	max-height: 70vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.admin-order-table__title {
+	margin: 0 0 12px;
+	color: #1f2a37;
+	font-size: 24px;
+}
+
+.admin-order-table__wrapper {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	background: rgba(255,255,255,0.92);
+	width: 100%;
+	max-width: 700px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.admin-order-table__table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 680px;
+}
+
+.admin-order-table__table th,
+.admin-order-table__table td {
+	border-bottom: 1px solid #d1d5db;
+	padding: 10px 8px;
+	text-align: left;
+}
+
+.admin-order-table__table th {
+	color: #334155;
+	font-size: 15px;
+}
+
+.admin-order-table__message {
+	margin: 0;
+	color: #334155;
+}
+
+.admin-order-table__message--error {
+	color: #b91c1c;
+}
+
+select:disabled {
+	background: #e5e7eb;
+	color: #94a3b8;
+}

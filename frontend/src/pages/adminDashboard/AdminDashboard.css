@@ -1,3 +1,50 @@
+/* Grid de 2x2 para las tablas principales */
+.admin-dashboard__tables-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 18px;
+	margin-top: 18px;
+}
+
+.admin-dashboard__table {
+	min-width: 0;
+}
+
+@media (max-width: 1024px) {
+	.admin-dashboard__tables-grid {
+		grid-template-columns: 1fr;
+		grid-template-rows: none;
+	}
+}
+.admin-dashboard__tables {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 18px;
+	align-items: start;
+}
+
+.admin-dashboard__tables-main {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.admin-dashboard__tables-side {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+@media (max-width: 1024px) {
+	.admin-dashboard__tables {
+		grid-template-columns: 1fr;
+	}
+	.admin-dashboard__tables-side {
+		flex-direction: column;
+		gap: 18px;
+	}
+}
 .admin-dashboard {
 	width: min(1120px, 100%);
 	margin: 0 auto;
@@ -95,6 +142,17 @@
 	gap: 12px;
 }
 
+.admin-dashboard__tables {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	align-items: start;
+}
+
+.admin-dashboard__tables > * {
+	min-width: 0;
+}
+
 .admin-dashboard__panel {
 	background: rgba(255, 255, 255, 0.92);
 	border: 3px solid #532929;
@@ -164,6 +222,10 @@
 
 	.admin-dashboard__stats,
 	.admin-dashboard__panels {
+		grid-template-columns: 1fr;
+	}
+
+	.admin-dashboard__tables {
 		grid-template-columns: 1fr;
 	}
 

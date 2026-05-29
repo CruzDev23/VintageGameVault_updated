@@ -10,6 +10,24 @@ const orderService = {
       throw error;
     }
   },
+  async getAllOrders() {
+    try {
+      const response = await api.get("/orders?scope=all");
+      return response.data;
+    } catch (error) {
+      console.log("Error in getAllOrders", error.response?.data);
+      throw error;
+    }
+  },
+  async updateOrderStatus(orderId, status) {
+    try {
+      const response = await api.put(`/orders/${orderId}`, { status });
+      return response.data;
+    } catch (error) {
+      console.log("Error in updateOrderStatus", error.response?.data);
+      throw error;
+    }
+  },
 };
 
 export default orderService;

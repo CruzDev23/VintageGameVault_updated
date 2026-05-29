@@ -1,0 +1,109 @@
+
+.admin-user-table {
+	background: rgba(255, 255, 255, 0.92);
+	border: 2px solid #324257;
+	border-radius: 12px;
+	padding: 16px;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	height: 70vh;
+	max-height: 70vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.admin-user-table__title {
+	margin: 0 0 12px;
+	color: #1f2a37;
+	font-size: 24px;
+}
+
+.admin-user-table__wrapper {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+}
+
+.admin-user-table__table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 680px;
+}
+
+.admin-user-table__table th,
+.admin-user-table__table td {
+	border-bottom: 1px solid #d1d5db;
+	padding: 10px 8px;
+	text-align: left;
+}
+
+.admin-user-table__table th {
+	color: #334155;
+	font-size: 15px;
+}
+
+.admin-user-table__delete-toast {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 240px;
+}
+
+.admin-user-table__delete-toast-text {
+	margin: 0;
+	color: #111827;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.admin-user-table__delete-toast-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.admin-user-table__delete-toast-button {
+	border: none;
+	border-radius: 6px;
+	padding: 8px 10px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.admin-user-table__delete-toast-button--cancel {
+	background: #e5e7eb;
+	color: #1f2937;
+}
+
+.admin-user-table__delete-toast-button--confirm {
+	background: #dc2626;
+	color: #ffffff;
+}
+
+.admin-user-table__button {
+	border: none;
+	border-radius: 8px;
+	background: #dc2626;
+	color: #ffffff;
+	padding: 8px 12px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.admin-user-table__button:disabled {
+	background: #94a3b8;
+	cursor: not-allowed;
+}
+
+.admin-user-table__message {
+	margin: 0;
+	color: #334155;
+}
+
+.admin-user-table__message--error {
+	color: #b91c1c;
+}

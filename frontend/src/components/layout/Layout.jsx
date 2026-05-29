@@ -1,4 +1,3 @@
-import React from 'react'
 import NavBar from '../navBar/NavBar'
 import Footer from '../footer/Footer'
 import './Layout.css'

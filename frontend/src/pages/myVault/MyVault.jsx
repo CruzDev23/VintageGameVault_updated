@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
+import { Navigate } from "react-router-dom";
 import api from "../../services/api";
 import cloudinaryService from "../../services/cloudinary";
 import GameGrid from "../../components/gameGrid/GameGrid";
 import userGameService from "../../services/userGameService";
+import { useAuth } from "../../context/authContext";
 import "./MyVault.css";
 
 const MyVault = () => {
+  const { isLoading: isAuthLoading, userRole } = useAuth();
   const [user, setUser] = useState(null);
   const [orders, setOrders] = useState([]);
   const [userGames, setUserGames] = useState([]);
@@ -18,6 +21,14 @@ const MyVault = () => {
   const [imgError, setImgError] = useState("");
   const [deletingId, setDeletingId] = useState("");
   const [gamesError, setGamesError] = useState("");
+
+  if (isAuthLoading) {
+    return null;
+  }
+
+  if (userRole === "admin") {
+    return <Navigate to="/admin" replace />;
+  }
 
   useEffect(() => {
     const fetchData = async () => {
