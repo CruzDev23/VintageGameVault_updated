@@ -9,16 +9,17 @@ const createOrder = async (req, res) => {
 
         for (const item of products) {
             const product = await Product.findById(item.productId);
+
             if (!product) {
                 return res.status(404).json({ message: `Product not found: ${item.productId}` });
             }
-            if (item.quantity > product.stock) {
+
+            if (product.stock < item.quantity){
                 return res.status(400).json({ message: `Not enough stock for product: ${product.title}` });
             }
-        }
 
-        for (const item of products) {
-            await Product.findByIdAndUpdate(
+            
+            const decreaseProduct = await Product.findByIdAndUpdate(
                 item.productId,
                 { $inc: { stock: -item.quantity } },
                 { new: true }
@@ -27,6 +28,7 @@ const createOrder = async (req, res) => {
 
         const newOrder = await Order.create({ userId, products, totalPrice, shippingAddress });
         return res.status(201).json(newOrder);
+
     } catch (error) {
         return res.status(500).json({ message: 'Error creating order', error });
     }

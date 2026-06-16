@@ -32,9 +32,11 @@ function App() {
         <Route element={<ProtectedRoutes />}>
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/vault" element={<MyVault />} />
+        </Route>
+        <Route element={<ProtectedRoutes requiredRole="admin" />}>
           <Route path="/upload" element={<UploadProduct />} />
           <Route path="/admin" element={<AdminDashboard />} />
-        </Route>
+        </Route> 
       </Routes>
     </Layout>
   )

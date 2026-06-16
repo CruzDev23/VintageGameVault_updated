@@ -139,12 +139,8 @@ const updateProduct = async (req, res) => {
             return res.status(404).json({ message: 'Product not found' });
         }
 
-        if (String(product.createdBy) !== String(userId)) {
-            return res.status(403).json({ message: 'You can only edit your own products' });
-        }
-
         const updatedProduct = await Product.findOneAndUpdate(
-            { _id: id, createdBy: userId },
+            { _id: id },
             updateData,
             { new: true, runValidators: true }
         );
@@ -185,7 +181,7 @@ const getProductById = async (req, res) => {
     }
 };
 
-const deleteProduct = async (req, res) => {
+const reduceProduct = async (req, res) => {
     try {
         const { id } = req.params;
 
