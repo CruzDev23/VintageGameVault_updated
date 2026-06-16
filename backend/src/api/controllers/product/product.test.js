@@ -1,5 +1,5 @@
 const Product = require('../../models/product');
-const { addProduct, viewingProducts, updateProduct, deleteProduct } = require('./product');
+const { addProduct, viewingProducts, updateProduct, reduceProduct } = require('./product');
 
 jest.mock('../../models/product', () => {
     const MockProduct = jest.fn().mockImplementation((data) => ({
@@ -187,13 +187,13 @@ describe('Product Controller', () =>{
             genre: 'Adventure'
         };
 
-        Product.findById.mockResolvedValue({ _id: 'mock-product-id', createdBy: 'user-id-123' });
+        Product.findById.mockResolvedValue({ _id: 'mock-product-id' });
         Product.findOneAndUpdate.mockResolvedValue(updatedProduct);
 
         await updateProduct(req, res);
 
         expect(Product.findOneAndUpdate).toHaveBeenCalledWith(
-            { _id: 'mock-product-id', createdBy: 'user-id-123' },
+            { _id: 'mock-product-id' },
             {
                 title: 'Updated Product',
                 platform: 'PS1',
@@ -211,7 +211,7 @@ describe('Product Controller', () =>{
         });
     });
 
-    it(`Should delete the product successfully`, async () =>{
+    it(`Should reduce product stock successfully`, async () =>{
         const req={
             userId: 'user-id-123',
             params: {
@@ -224,19 +224,21 @@ describe('Product Controller', () =>{
             json: jest.fn()
         };
 
-        const deletedProduct = {
+        const product = {
             _id: 'mock-product-id',
-            title: 'Deleted Product',
+            title: 'Product',
+            stock: 2,
+            save: jest.fn().mockResolvedValue(true)
         };
 
-        Product.findById.mockResolvedValue({ _id: 'mock-product-id', createdBy: 'user-id-123' });
-        Product.findOneAndDelete.mockResolvedValue(deletedProduct);
-        await deleteProduct(req, res);
+        Product.findById.mockResolvedValue(product);
+        await reduceProduct(req, res);
 
-        expect(Product.findOneAndDelete).toHaveBeenCalledWith({ _id: 'mock-product-id', createdBy: 'user-id-123' });
+        expect(product.stock).toBe(1);
+        expect(product.save).toHaveBeenCalledTimes(1);
         expect(res.json).toHaveBeenCalledWith({
-            message: 'Product deleted successfully',
-            product: deletedProduct
+            message: 'Product stock decremented successfully',
+            product
         });
     })
 });

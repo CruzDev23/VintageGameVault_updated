@@ -213,5 +213,5 @@ module.exports = {
     viewingProducts,
     updateProduct,
     getProductById,
-    deleteProduct
+    reduceProduct
 };
